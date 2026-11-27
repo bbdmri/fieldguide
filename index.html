@@ -761,6 +761,14 @@ details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,
 .ad-row{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:15px} .ad-sw{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;flex:none;transition:background .25s} .ad-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .35s cubic-bezier(.3,1.4,.4,1),background .25s} .ad-sw[aria-checked="true"]{background:var(--brand)} .ad-sw[aria-checked="true"]::after{transform:translateX(22px);background:var(--brand-ink)}
 .ad-pin{font:700 28px var(--f-mono)!important;letter-spacing:.4em;text-align:center} .ad-empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:14px}
 .ad-spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--brand);animation:spin .8s linear infinite;align-self:center;margin:30px} @keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== Add to home screen ===== */
+.a2{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px} .a2 li{display:grid;grid-template-columns:30px 40px minmax(0,1fr);gap:12px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--panel2);border:1px solid var(--line);font-size:15px;animation:rise .45s cubic-bezier(.2,.7,.2,1) backwards} .a2 li:nth-child(2){animation-delay:.08s} .a2 li:nth-child(3){animation-delay:.16s}
+.a2 li>b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:var(--brand-ink);font:800 14px var(--f-display);box-shadow:0 4px 12px var(--glow)} .a2-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--panel);border:1px solid var(--line2);color:var(--accent)} .a2-ic svg{width:22px;height:22px} .a2 li div b{font-weight:800}
+.a2 li:nth-child(1) .a2-ic{animation:nudge 1.8s ease-in-out .8s infinite} @keyframes nudge{0%,60%,100%{transform:none}30%{transform:translateY(-4px) scale(1.08)}}
+#a2b{display:flex;flex-direction:column;gap:12px} .a2w button.a2-go{align-self:stretch;justify-content:center;min-height:54px;font-size:17px!important;gap:10px} .a2-go svg{width:22px;height:22px} .a2-go:not([hidden]){animation:pop .5s cubic-bezier(.3,1.5,.4,1) backwards}
+.a2-seg{align-self:stretch;display:grid;grid-template-columns:1fr 1fr} .a2-seg button{padding:11px;font:700 14px var(--f-display)} .a2-seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+.a2w .sh-mark svg{width:28px;height:28px}
 </style>
 
 <header class="bar"><div class="wrap">
@@ -777,7 +785,7 @@ details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,
 </div></header>
 <div class="wrap gsearch" id="gs"><div class="gs-title"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="5" stroke="var(--accent)" stroke-width="1.7"/><circle cx="13" cy="11" r="4.6" stroke="var(--accent)" stroke-width="1.7"/><path d="M7 23h12M13 19v4" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg><span>MR Field Guide</span></div>
 <div class="search big"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="gq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search everything" aria-label="Search the whole guide"><button type="button" id="gqx" class="lqx" aria-label="Clear search" hidden>&#10005;</button></div>
-<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="ad">Admin</button></div></div>
+<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="in">Install app</button><button type="button" data-u="ad">Admin</button></div></div>
 
 <main class="wrap" id="app"></main>
 <nav class="btabs" aria-label="Sections"><a href="#implants" data-tab="implants">Implants</a><a href="#protocols" data-tab="pi">Protocols</a><a href="#fragments" data-tab="fragments">Fragments</a></nav>
@@ -2518,7 +2526,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27c';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27d';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
@@ -2545,7 +2553,7 @@ render();
       if (q.length >= 3 && em && !em.querySelector('.reqbtn')) { const b = document.createElement('button'); b.type = 'button'; b.className = 'cta ghost reqbtn'; b.textContent = 'Request “' + q.slice(0, 40) + '”'; b.onclick = () => feedback('Missing implant', q); em.appendChild(b); } }, 1400); });
 
   /* ---- sheets ---- */
-  function sheet(html, cls) { close(); const w = document.createElement('div'); w.className = 'sh-wrap ' + (cls || ''); w.innerHTML = `<div class="sh-bg" data-x></div><div class="sh" role="dialog" aria-modal="true"><i class="sh-grab" aria-hidden="true"></i>${html}</div>`; document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); w.addEventListener('click', ev => { if (ev.target.closest('[data-x]')) { close(); setTimeout(flush, 400); } }); const f = w.querySelector('input,textarea'); if (f && matchMedia('(min-width:700px)').matches) setTimeout(() => f.focus(), 250); return w; }
+  function sheet(html, cls) { close(); const w = document.createElement('div'); w.className = 'sh-wrap ' + (cls || ''); w.innerHTML = `<div class="sh-bg" data-x></div><div class="sh" role="dialog" aria-modal="true"><i class="sh-grab" aria-hidden="true"></i>${html}</div>`; document.body.appendChild(w); requestAnimationFrame(() => w.classList.add('on')); w.addEventListener('click', ev => { if (ev.target.closest('[data-x]')) { const pf = w.dataset.first === '1'; close(); setTimeout(flush, 400); if (pf && wantInstall()) setTimeout(() => install(true), 900); } }); const f = w.querySelector('input,textarea'); if (f && matchMedia('(min-width:700px)').matches) setTimeout(() => f.focus(), 250); return w; }
   function close() { const w = $('.sh-wrap'); if (!w) return; w.classList.remove('on'); setTimeout(() => w.remove(), 320); }
   function toast(t) { const o = $('.toast'); if (o) o.remove(); const e = document.createElement('div'); e.className = 'toast'; e.textContent = t; document.body.appendChild(e); setTimeout(() => e.classList.add('out'), 2600); setTimeout(() => e.remove(), 3100); }
   addEventListener('keydown', ev => { if (ev.key === 'Escape') close(); });
@@ -2557,8 +2565,8 @@ render();
       <label>Site or scanner location<input id="pf-s" maxlength="40" placeholder="Optional" value="${esc(m.site)}"></label>
       <div class="sh-row"><button class="cta" type="submit">${first ? 'Start' : 'Save'}</button><button class="cta ghost" type="button" data-x>${first ? 'Not now' : 'Cancel'}</button></div></form>
       <p class="fine">Your name, site and the pages you open are saved so the guide can be improved. Never type patient information anywhere in this app.</p>`);
-    w.querySelector('#pf').addEventListener('submit', ev => { ev.preventDefault(); const n = $('#pf-n').value.trim(), s = $('#pf-s').value.trim(); if (!n) { $('#pf-n').focus(); $('#pf-n').classList.add('shake'); setTimeout(() => $('#pf-n').classList.remove('shake'), 400); return; } LS.set('name', n); LS.set('site', s); log('profile', n + (s ? ' @ ' + s : '')); close(); setTimeout(flush, 400); foot(); toast('Saved. Thank you, ' + n.split(' ')[0] + '.'); });
-    LS.set('asked', Date.now());
+    w.querySelector('#pf').addEventListener('submit', ev => { ev.preventDefault(); const n = $('#pf-n').value.trim(), s = $('#pf-s').value.trim(); if (!n) { $('#pf-n').focus(); $('#pf-n').classList.add('shake'); setTimeout(() => $('#pf-n').classList.remove('shake'), 400); return; } LS.set('name', n); LS.set('site', s); log('profile', n + (s ? ' @ ' + s : '')); close(); setTimeout(flush, 400); if (first && wantInstall()) setTimeout(() => install(true), 3300); foot(); toast('Saved. Thank you, ' + n.split(' ')[0] + '.'); });
+    w.dataset.first = first ? '1' : ''; LS.set('asked', Date.now());
   }
   function feedback(kind, text) {
     const kinds = ['Problem', 'Missing implant', 'Idea']; let k = kind || 'Problem';
@@ -2577,9 +2585,9 @@ render();
   function notice(r) { const old = $('.notice'); if (!r.notice || LS.get('noticeOff', '') === r.noticeId) { if (old) old.remove(); return; } if (old && old.dataset.id === r.noticeId) return; if (old) old.remove();
     const n = document.createElement('div'); n.className = 'notice'; n.dataset.id = r.noticeId; n.innerHTML = `<div class="wrap"><span>${esc(r.notice)}</span><button type="button" aria-label="Dismiss">&#10005;</button></div>`; n.querySelector('button').onclick = () => { LS.set('noticeOff', r.noticeId); n.classList.add('out'); setTimeout(() => n.remove(), 300); }; document.body.insertBefore(n, document.body.firstChild); requestAnimationFrame(() => n.classList.add('on')); }
   function foot() { const f = $('footer .wrap'); if (!f) return; let b = $('#ufoot'); if (!b) { b = document.createElement('div'); b.id = 'ufoot'; f.appendChild(b); } const m = me();
-    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button><button type="button" data-u="ad">Admin</button><span>${VER}</span>`; }
+    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button>${standalone() ? '' : '<button type="button" data-u="in">Install app</button>'}<button type="button" data-u="ad">Admin</button><span>${VER}</span>`; document.querySelectorAll('.gs-tools [data-u="in"]').forEach(x => { x.hidden = standalone(); }); }
   document.addEventListener('click', ev => { const c = ev.target.closest('.gs-chips [data-q]'); if (c) { const q = document.getElementById('gq'); q.value = c.dataset.q; q.dispatchEvent(new Event('input', { bubbles: true })); return; }
-    const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else if (b.dataset.u === 'ad') admin(); else profile(false); });
+    const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else if (b.dataset.u === 'ad') admin(); else if (b.dataset.u === 'in') install(false); else profile(false); });
 
   /* ---- motion: tab pill, direction, ripple, reveal ---- */
   const tabs = $('.btabs'); let pill = null;
@@ -2635,11 +2643,41 @@ render();
     else if (fs) { const row = +fs.dataset.fr, st = fs.dataset.fs, f = AD.feedback.find(x => x.row === row), old = f.status; f.status = st; const card = fs.closest('.ad-fb'); card.dataset.st = st; card.querySelectorAll('[data-fs]').forEach(x => x.setAttribute('aria-pressed', x.dataset.fs === st)); post('adminStatus', [{ pin: PIN, row, status: st }]).then(r => { if (!r || !r.ok) throw 0; }).catch(() => { f.status = old; adDraw(); toast('Could not save that. Try again.'); }); }
     else if (t.closest('[data-sk]')) { setSkin(!skin()); t.closest('[data-sk]').setAttribute('aria-checked', skin()); setTimeout(movePill, 50); }
     else if (t.closest('[data-ar]')) adLoad(); else if (t.closest('[data-ao]')) { PIN = ''; AD = null; try { sessionStorage.removeItem('mrfg.pin'); } catch (x) {} adLogin('Signed out.'); } });
-  window.MRFG = { feedback, profile, admin };
+
+  /* ---- add to home screen ---- */
+  const standalone = () => matchMedia('(display-mode: standalone)').matches || !!navigator.standalone;
+  const UA = navigator.userAgent, isIOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), isAndroid = /Android/.test(UA), iosChrome = /CriOS/.test(UA), iosOther = isIOS && /FxiOS|EdgiOS|OPiOS|GSA\//.test(UA);
+  let deferred = null;
+  addEventListener('beforeinstallprompt', ev => { ev.preventDefault(); deferred = ev; const b = $('#a2go'); if (b) b.hidden = false; });
+  addEventListener('appinstalled', () => { deferred = null; LS.set('a2hs', 'done'); log('install', plat()); flush(); close(); toast('Installed. Look for MR Field Guide on your home screen.'); foot(); });
+  const IC = { share: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4l4 4M6 11H5a1 1 0 00-1 1v8a1 1 0 001 1h14a1 1 0 001-1v-8a1 1 0 00-1-1h-1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    plus: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 8.5v7M8.5 12h7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    dots: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.9" fill="currentColor"/><circle cx="12" cy="12" r="1.9" fill="currentColor"/><circle cx="12" cy="19" r="1.9" fill="currentColor"/></svg>',
+    phone: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.6" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v6m0 0l-2.4-2.4M12 14l2.4-2.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    check: '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+  function install(auto) {
+    if (standalone()) { if (!auto) toast('You are already using the installed app.'); return; }
+    LS.set('a2hs', LS.get('a2hs', '') || 'seen');
+    const st = (i, t, d) => `<li><b>${i}</b><span class="a2-ic">${t}</span><div>${d}</div></li>`;
+    let tab = isIOS ? 'ios' : 'android';
+    const steps = k => k === 'ios'
+      ? (iosOther ? `<p class="callout" style="margin:0"><b>Open this page in Safari first.</b> This browser cannot add apps to the home screen.</p>` : '') + `<ol class="a2">${st(1, IC.share, `Tap <b>Share</b>${iosChrome ? ', at the top right of the address bar' : ', at the bottom of Safari'}.`)}${st(2, IC.plus, 'Scroll down and tap <b>Add to Home Screen</b>.')}${st(3, IC.check, 'Tap <b>Add</b>. MR Field Guide appears with your other apps.')}</ol>`
+      : `<button class="cta a2-go" type="button" id="a2go" ${deferred ? '' : 'hidden'}>${IC.phone}Install now</button><ol class="a2">${st(1, IC.dots, 'In Chrome, tap the <b>three dots</b> at the top right.')}${st(2, IC.phone, 'Tap <b>Add to Home screen</b>, then <b>Install</b>.')}${st(3, IC.check, 'MR Field Guide appears with your other apps.')}</ol>`;
+    const w = sheet(`<div class="sh-mark">${IC.phone}</div><h2>Put it on your home screen</h2><p class="sh-lede">One tap to open, full screen, and it still opens with no signal in the scan room.</p>
+      <div class="seg sh-seg a2-seg" role="group" aria-label="Phone type"><button type="button" data-a2="ios" aria-pressed="${tab === 'ios'}">iPhone</button><button type="button" data-a2="android" aria-pressed="${tab === 'android'}">Android</button></div>
+      <div id="a2b">${steps(tab)}</div><div class="sh-row"><button class="cta ghost" type="button" data-x>${auto ? 'Maybe later' : 'Close'}</button></div>`, 'a2w');
+    w.addEventListener('click', ev => { const b = ev.target.closest('[data-a2]'), go = ev.target.closest('#a2go');
+      if (b) { tab = b.dataset.a2; w.querySelectorAll('[data-a2]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#a2b').innerHTML = steps(tab); }
+      if (go && deferred) { const d = deferred; deferred = null; d.prompt(); (d.userChoice || Promise.resolve({})).then(r => { if (r && r.outcome === 'dismissed') { deferred = d; toast('No problem. You can install it any time from here.'); } }).catch(() => {}); } });
+    log('a2hs', (auto ? 'shown' : 'opened') + ' ' + (isIOS ? 'iOS' : isAndroid ? 'Android' : 'other'));
+  }
+  const wantInstall = () => !standalone() && !LS.get('a2hs', '') && (isIOS || isAndroid);
+  window.MRFG = { feedback, profile, admin, install };
 
   /* ---- start ---- */
   foot(); opened(); viewed(); setTimeout(flush, 1500);
   if (!me().name && Date.now() - LS.get('asked', 0) > 3 * 864e5) setTimeout(() => profile(true), 900);
+  else if (wantInstall()) setTimeout(() => { if (!$('.sh-wrap') && (location.hash.replace('#', '') || 'home') === 'home') install(true); }, 1600);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
 })();
 </script>
