@@ -3,14 +3,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MR Field Guide</title>
 <meta name="description" content="Implant MRI conditions, personal injury MRI protocols and retained metal checks for MRI technologists.">
-<meta name="theme-color" content="#060a08"><meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#25313f"><meta name="color-scheme" content="dark light">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="MR Field Guide"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
-<style>html{background:#060a08}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap">
+<script>try{var k=localStorage.getItem('mrfg.skin');if(k&&JSON.parse(k)==='green')document.documentElement.dataset.skin='green'}catch(e){}</script>
+<style>html{background:#25313f}html[data-skin=green]{background:#060a08}body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head><body class="boot">
 
 <style>
@@ -648,6 +649,74 @@ body.pg-home #ufoot{display:none}
 /* standalone first paint */
 @keyframes bootin{from{opacity:0;transform:translateY(10px) scale(.985)}} body.boot .gsearch>*{animation:bootin .7s cubic-bezier(.2,.8,.2,1) backwards} body.boot .gsearch>*:nth-child(2){animation-delay:.08s} body.boot .gsearch>*:nth-child(3){animation-delay:.16s} @keyframes bootfade{from{opacity:0}} body.boot .btabs{animation:bootfade .8s ease .25s backwards}
 .gs-tools{display:none;gap:8px;justify-content:center;margin-top:14px} body.pg-home .gs-tools{display:flex} .gs-tools button{border:0;background:none;color:var(--mute);font:500 12.5px var(--f-mono);cursor:pointer;padding:8px 10px;border-radius:8px;transition:color .18s} .gs-tools button:hover{color:var(--accent)}
+/* ===== Standalone look: navy, white and yellow (matches MR Schedule). data-skin="green" keeps the original. ===== */
+:root{--ok:var(--accent);--ok-soft:var(--accent-soft)}
+:root:not([data-skin="green"]){
+  --bg:#25313f; --panel:#2c3a4a; --panel2:#334355; --line:#3d4e61; --line2:#51647a;
+  --fg:#ffffff; --mute:#b3bfcc; --accent:#f7ef7a; --accent-ink:#25313f; --accent-soft:rgba(247,239,122,.14);
+  --ok:#7fdba6; --ok-soft:rgba(127,219,166,.14); --rx:#7fd6e0;
+  --warn:#ffa24d; --warn-soft:rgba(255,162,77,.15); --bad:#ff8479; --bad-soft:rgba(255,132,121,.16);
+  --body:#3d4e61; --bore:#1c2632; --shadow:0 18px 50px rgba(0,0,0,.45);
+  --f-display:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif; --f-body:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark; }
+@media (prefers-color-scheme: light){ :root:not([data-skin="green"]):not([data-theme="dark"]){
+  --bg:#f3f4f6; --panel:#ffffff; --panel2:#f7f8fa; --line:#dde2e8; --line2:#c2cad4;
+  --fg:#25313f; --mute:#5a6675; --accent:#25313f; --accent-ink:#ffffff; --accent-soft:rgba(247,239,122,.45);
+  --ok:#1c7a48; --ok-soft:rgba(28,122,72,.10); --rx:#0b7f88;
+  --warn:#a3520a; --warn-soft:rgba(214,120,20,.13); --bad:#b83227; --bad-soft:rgba(184,50,39,.10);
+  --body:#dfe4ea; --bore:#e9edf2; --shadow:0 18px 50px rgba(37,49,63,.18); color-scheme:light; } }
+:root:not([data-skin="green"])[data-theme="light"]{
+  --bg:#f3f4f6; --panel:#ffffff; --panel2:#f7f8fa; --line:#dde2e8; --line2:#c2cad4;
+  --fg:#25313f; --mute:#5a6675; --accent:#25313f; --accent-ink:#ffffff; --accent-soft:rgba(247,239,122,.45);
+  --ok:#1c7a48; --ok-soft:rgba(28,122,72,.10); --rx:#0b7f88;
+  --warn:#a3520a; --warn-soft:rgba(214,120,20,.13); --bad:#b83227; --bad-soft:rgba(184,50,39,.10);
+  --body:#dfe4ea; --bore:#e9edf2; --shadow:0 18px 50px rgba(37,49,63,.18); color-scheme:light; }
+body{transition:background .3s,color .3s}
+/* "OK / safe" stays green whatever the accent is */
+.chip.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent);background:var(--ok-soft)}
+.verdict[data-v="ok"] .big,.fr-result[data-lvl="0"] .big,.scnsum .ok,.scsum .ok b,.fbar[data-on="1"] .lab{color:var(--ok)}
+.force[data-on="1"] .dot{background:var(--ok);box-shadow:0 0 0 4px var(--ok-soft)}
+.gauge i,.fr-result[data-lvl="0"] .fr-meter i:nth-child(1),.ff-ok::before,.hwchk li.ok::before,.fbar .meter i{background:var(--ok)}
+.fv.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 40%,transparent)} .dev.sv-ok{border-left-color:var(--ok)}
+.fvt.ok{color:var(--ok);background:linear-gradient(120deg,var(--ok-soft),transparent 75%),var(--panel)}
+.fb-dot{fill:var(--ok)} .fb-ring,.fb-cross,.fb-ping{stroke:var(--ok)}
+ol.steps>li.done{border-color:var(--ok)} ol.steps>li.done::before{background:var(--ok);color:var(--bg)}
+:root:not([data-skin="green"]) h1,:root:not([data-skin="green"]) h2,:root:not([data-skin="green"]) h3{letter-spacing:-.015em;font-weight:800}
+:root:not([data-skin="green"]) .gs-title{font-weight:800}
+
+/* ===== Motion ===== */
+.btabs{isolation:isolate} .btabs-pill{position:absolute;z-index:-1;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--accent);opacity:0;transition:transform .5s cubic-bezier(.3,1.25,.4,1),width .45s cubic-bezier(.3,1.25,.4,1),opacity .25s;will-change:transform}
+.btabs.has-pill a[aria-current]{background:transparent;transition:color .3s .08s} .btabs a:active{transform:scale(.94)} .btabs a{transition:color .25s,transform .15s}
+#app[data-nav="fwd"] .view:not(.noanim){animation:navf .42s cubic-bezier(.2,.8,.2,1)} #app[data-nav="back"] .view:not(.noanim){animation:navb .42s cubic-bezier(.2,.8,.2,1)}
+@keyframes navf{from{opacity:0;transform:translateX(26px)}} @keyframes navb{from{opacity:0;transform:translateX(-26px)}}
+.rpl{position:relative;overflow:hidden} .rpl-i{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.16;transform:scale(0);animation:rpl .6s ease-out forwards} @keyframes rpl{to{transform:scale(1);opacity:0}}
+.dev,.pcard,.pglist a,.cta,.ibtn,.fbtn,.lm,.tog,#ufoot button{-webkit-tap-highlight-color:transparent} .dev:active,.pcard:active,.pglist a:active{transform:scale(.985)} .cta:active{transform:scale(.97)}
+.rv{opacity:0;transform:translateY(16px)} .rv.in{opacity:1;transform:none;transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
+body.pg-home::after{content:"";position:fixed;z-index:-1;inset:-20% -30% auto;height:90vh;pointer-events:none;background:radial-gradient(42% 42% at 30% 40%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),radial-gradient(38% 38% at 72% 55%,color-mix(in srgb,var(--rx) 13%,transparent),transparent 70%);animation:drift 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes drift{from{transform:translate3d(-4%,-2%,0) scale(1)}to{transform:translate3d(5%,4%,0) scale(1.12)}}
+body.pg-home .gs-title{background:linear-gradient(100deg,var(--fg) 40%,var(--accent) 50%,var(--fg) 60%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 5.5s ease-in-out 1s infinite}
+body.pg-home .gs-title svg{-webkit-text-fill-color:initial} @keyframes sheen{0%,55%{background-position:200% 0}100%{background-position:-60% 0}}
+.search.big input{transition:border-color .25s,box-shadow .35s,transform .35s cubic-bezier(.2,.9,.3,1.2)} .search.big input:focus{transform:scale(1.015);box-shadow:0 0 0 4px var(--accent-soft),0 14px 40px rgba(0,0,0,.22)}
+.bar{transition:box-shadow .3s} body.scrolled .bar{box-shadow:0 8px 28px rgba(0,0,0,.22)}
+details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,.2,1)} @keyframes fold{from{opacity:0;transform:translateY(-8px)}}
+.chip,.fv{transition:background .25s,color .25s,border-color .25s}
+
+/* ===== Admin ===== */
+.sh.full{width:min(760px,100%);height:94dvh;max-height:94dvh;padding-top:10px} @media (min-width:700px){.sh.full{height:min(860px,92dvh)}}
+.ad-top{display:flex;align-items:center;justify-content:space-between;gap:10px} .ad-top h2{font-size:22px} .ad-x{border:1px solid var(--line2);background:var(--panel2);color:var(--fg);border-radius:999px;width:38px;height:38px;cursor:pointer;font-size:14px;transition:transform .15s} .ad-x:active{transform:scale(.9)}
+.ad-seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:4px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)} .ad-seg button{position:relative;z-index:1;border:0;background:none;padding:10px 6px;border-radius:999px;font:700 14px var(--f-display);color:var(--mute);cursor:pointer;transition:color .25s} .ad-seg button[aria-pressed="true"]{color:var(--accent-ink)}
+.ad-seg i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:var(--accent);transition:transform .45s cubic-bezier(.3,1.25,.4,1)}
+.ad-body{display:flex;flex-direction:column;gap:12px;min-height:0} .ad-body>*{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards} .ad-body>*:nth-child(2){animation-delay:.05s} .ad-body>*:nth-child(3){animation-delay:.1s} .ad-body>*:nth-child(4){animation-delay:.15s} .ad-body>*:nth-child(n+5){animation-delay:.2s}
+.ad-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px} .ad-tile{padding:14px;border-radius:14px;background:var(--panel2);border:1px solid var(--line)} .ad-tile b{display:block;font:800 28px/1 var(--f-display);color:var(--accent)} .ad-tile span{font:500 11.5px var(--f-mono);color:var(--mute)}
+.ad-card{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px} .ad-card h3{font-size:14px;color:var(--mute);font-weight:700}
+.ad-list{display:flex;flex-direction:column} .ad-list div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-top:1px solid var(--line);font-size:14px} .ad-list div:first-child{border-top:0} .ad-list i{font:500 12px var(--f-mono);font-style:normal;color:var(--mute);white-space:nowrap} .ad-list span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ad-bars{display:flex;align-items:flex-end;gap:4px;height:70px} .ad-bars i{flex:1;min-height:3px;border-radius:4px 4px 0 0;background:var(--accent);transform-origin:bottom;animation:grow .7s cubic-bezier(.2,.8,.2,1) backwards} @keyframes grow{from{transform:scaleY(0)}}
+.ad-fb{padding:14px 16px;border-radius:14px;background:var(--panel2);border:1px solid var(--line);border-left:3px solid var(--accent);display:flex;flex-direction:column;gap:8px;transition:opacity .3s,border-color .3s} .ad-fb[data-st="Done"]{opacity:.55;border-left-color:var(--ok)} .ad-fb[data-st="Seen"]{border-left-color:var(--line2)}
+.ad-fb p{font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere} .ad-meta{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font:500 12px var(--f-mono);color:var(--mute)}
+.ad-st{display:flex;gap:6px} .ad-st button{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--mute);font:600 12.5px var(--f-body);cursor:pointer;transition:all .2s} .ad-st button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)} .ad-st button:active{transform:scale(.94)}
+.ad-row{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:15px} .ad-sw{position:relative;width:52px;height:30px;border-radius:999px;border:1px solid var(--line2);background:var(--panel);cursor:pointer;flex:none;transition:background .25s} .ad-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:var(--mute);transition:transform .35s cubic-bezier(.3,1.4,.4,1),background .25s} .ad-sw[aria-checked="true"]{background:var(--accent)} .ad-sw[aria-checked="true"]::after{transform:translateX(22px);background:var(--accent-ink)}
+.ad-pin{font:700 28px var(--f-mono)!important;letter-spacing:.4em;text-align:center} .ad-empty{padding:26px;text-align:center;color:var(--mute);border:1px dashed var(--line2);border-radius:14px}
+.ad-spin{width:26px;height:26px;border-radius:50%;border:3px solid var(--line2);border-top-color:var(--accent);animation:spin .8s linear infinite;align-self:center;margin:30px} @keyframes spin{to{transform:rotate(360deg)}}
 </style>
 
 <header class="bar"><div class="wrap">
@@ -664,7 +733,7 @@ body.pg-home #ufoot{display:none}
 </div></header>
 <div class="wrap gsearch" id="gs"><div class="gs-title"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="5" stroke="var(--accent)" stroke-width="1.7"/><circle cx="13" cy="11" r="4.6" stroke="var(--accent)" stroke-width="1.7"/><path d="M7 23h12M13 19v4" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg>MR Field Guide</div>
 <div class="search big"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="gq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search everything" aria-label="Search the whole guide"><button type="button" id="gqx" class="lqx" aria-label="Clear search" hidden>&#10005;</button></div>
-<p class="gs-hint">Implants, protocols and fragments. Try a model number, Inspire, ALAR or bullet.</p><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button></div></div>
+<p class="gs-hint">Implants, protocols and fragments. Try a model number, Inspire, ALAR or bullet.</p><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="ad">Admin</button></div></div>
 
 <main class="wrap" id="app"></main>
 <nav class="btabs" aria-label="Sections"><a href="#implants" data-tab="implants">Implants</a><a href="#protocols" data-tab="pi">Protocols</a><a href="#fragments" data-tab="fragments">Fragments</a></nav>
@@ -2405,7 +2474,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27b';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
@@ -2464,9 +2533,64 @@ render();
   function notice(r) { const old = $('.notice'); if (!r.notice || LS.get('noticeOff', '') === r.noticeId) { if (old) old.remove(); return; } if (old && old.dataset.id === r.noticeId) return; if (old) old.remove();
     const n = document.createElement('div'); n.className = 'notice'; n.dataset.id = r.noticeId; n.innerHTML = `<div class="wrap"><span>${esc(r.notice)}</span><button type="button" aria-label="Dismiss">&#10005;</button></div>`; n.querySelector('button').onclick = () => { LS.set('noticeOff', r.noticeId); n.classList.add('out'); setTimeout(() => n.remove(), 300); }; document.body.insertBefore(n, document.body.firstChild); requestAnimationFrame(() => n.classList.add('on')); }
   function foot() { const f = $('footer .wrap'); if (!f) return; let b = $('#ufoot'); if (!b) { b = document.createElement('div'); b.id = 'ufoot'; f.appendChild(b); } const m = me();
-    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button><span>${VER}</span>`; }
-  document.addEventListener('click', ev => { const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else profile(false); });
-  window.MRFG = { feedback, profile };
+    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button><button type="button" data-u="ad">Admin</button><span>${VER}</span>`; }
+  document.addEventListener('click', ev => { const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else if (b.dataset.u === 'ad') admin(); else profile(false); });
+
+  /* ---- motion: tab pill, direction, ripple, reveal ---- */
+  const tabs = $('.btabs'); let pill = null;
+  if (tabs) { pill = document.createElement('i'); pill.className = 'btabs-pill'; tabs.appendChild(pill); tabs.classList.add('has-pill'); }
+  function movePill() { if (!pill) return; const a = tabs.querySelector('a[aria-current]'); if (!a) { pill.style.opacity = 0; return; } pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = 'translateX(' + a.offsetLeft + 'px)'; }
+  const stack = [location.hash || '#home']; const appEl = $('#app');
+  addEventListener('hashchange', () => { const h = location.hash || '#home', back = stack.length > 1 && stack[stack.length - 2] === h; if (back) stack.pop(); else stack.push(h); if (stack.length > 40) stack.shift(); if (appEl) appEl.dataset.nav = back ? 'back' : 'fwd'; }, true);
+  function reveal() { if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+    document.querySelectorAll('#app .view:not(.soft) > .section, #app .view:not(.soft) > section').forEach(el => { if (el.classList.contains('rv')) return; if (el.getBoundingClientRect().top < innerHeight * .9) return; el.classList.add('rv'); io.observe(el); }); }
+  function after() { movePill(); reveal(); }
+  addEventListener('hashchange', () => setTimeout(after, 30)); addEventListener('resize', movePill); if (document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+  document.addEventListener('click', ev => { if (ev.target.closest('.btabs a')) setTimeout(movePill, 30); });
+  document.addEventListener('pointerdown', ev => { const el = ev.target.closest('.dev,.pcard,.cta,.pglist a,.btabs a,#ufoot button,.ad-st button,.fbtn'); if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return; const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 2.2, i = document.createElement('span'); el.classList.add('rpl'); i.className = 'rpl-i'; i.style.cssText = `width:${d}px;height:${d}px;left:${ev.clientX - r.left - d / 2}px;top:${ev.clientY - r.top - d / 2}px`; el.appendChild(i); setTimeout(() => i.remove(), 650); }, { passive: true });
+  let sc = false; addEventListener('scroll', () => { const v = scrollY > 6; if (v !== sc) { sc = v; document.body.classList.toggle('scrolled', v); } }, { passive: true });
+  setTimeout(after, 60);
+
+  /* ---- admin ---- */
+  let PIN = ''; try { PIN = sessionStorage.getItem('mrfg.pin') || ''; } catch (e) {}
+  let AD = null, adTab = 0, adFilter = 'open';
+  const ago = iso => { const m = (Date.now() - new Date(iso).getTime()) / 6e4; return !iso || isNaN(m) ? '' : m < 1 ? 'just now' : m < 60 ? Math.round(m) + ' min ago' : m < 1440 ? Math.round(m / 60) + ' h ago' : m < 14 * 1440 ? Math.round(m / 1440) + ' d ago' : new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }); };
+  const skin = () => document.documentElement.dataset.skin === 'green';
+  function setSkin(g) { if (g) document.documentElement.dataset.skin = 'green'; else delete document.documentElement.dataset.skin; LS.set('skin', g ? 'green' : ''); const m = document.querySelector('meta[name=theme-color]'); if (m) m.content = g ? '#060a08' : '#25313f'; }
+  function admin() {
+    const w = sheet(`<div class="ad-top"><h2>Admin</h2><button class="ad-x" type="button" data-x aria-label="Close">&#10005;</button></div><div class="ad-body" id="ad"></div>`, 'ad');
+    w.querySelector('.sh').classList.add('full'); if (PIN) adLoad(); else adLogin();
+  }
+  function adLogin(msg) { const b = $('#ad'); if (!b) return;
+    b.innerHTML = `<p class="sh-lede" style="margin:0">Enter the admin PIN to see feedback and usage.</p><form class="form" id="adf"><input class="ad-pin" id="adp" type="password" inputmode="numeric" autocomplete="off" maxlength="12" aria-label="Admin PIN" placeholder="••••"><button class="cta" type="submit" style="align-self:stretch;justify-content:center;min-height:48px">Sign in</button><p class="fine" id="adm" role="status">${msg || ''}</p></form>`;
+    setTimeout(() => { const p = $('#adp'); if (p) p.focus(); }, 300);
+    $('#adf').addEventListener('submit', ev => { ev.preventDefault(); const v = $('#adp').value.trim(); if (!v) return; PIN = v; adLoad(); }); }
+  function adErr(e) { const m = { PIN: 'That PIN is not right.', LOCKED: 'Too many wrong tries. Wait 10 minutes and try again.', OFF: 'Admin is switched off. Add an Admin PIN in the Sheet\'s Settings tab to turn it on.' }[e] || (navigator.onLine ? 'Could not reach the Sheet. Try again in a moment.' : 'You are offline.'); PIN = ''; try { sessionStorage.removeItem('mrfg.pin'); } catch (x) {} adLogin(m); const p = $('#adp'); if (p && e === 'PIN') { p.classList.add('shake'); } }
+  function adLoad() { const b = $('#ad'); if (!b) return; b.innerHTML = '<i class="ad-spin" aria-label="Loading"></i>';
+    post('adminData', [{ pin: PIN }]).then(r => { if (!r || !r.ok) return adErr(r && r.error); try { sessionStorage.setItem('mrfg.pin', PIN); } catch (x) {} AD = r; adDraw(); }).catch(() => adErr()); }
+  function adDraw() { const b = $('#ad'); if (!b || !AD) return; const s = AD.stats, fb = AD.feedback, open = fb.filter(f => f.status !== 'Done'), list = adFilter === 'open' ? open : fb, max = Math.max(1, ...s.days.map(d => d.n));
+    const seg = `<div class="ad-seg" role="group" aria-label="Section"><i style="transform:translateX(${adTab * 100}%)"></i>${['Feedback' + (open.length ? ' · ' + open.length : ''), 'Usage', 'Settings'].map((t, i) => `<button type="button" data-at="${i}" aria-pressed="${i === adTab}">${t}</button>`).join('')}</div>`;
+    const rows = (a, f) => a.length ? `<div class="ad-list">${a.map(f).join('')}</div>` : '<p class="fine">Nothing yet.</p>';
+    const body = adTab === 0 ? `<div class="filters" style="margin:0"><button class="fbtn" type="button" data-af="open" aria-pressed="${adFilter === 'open'}">Open (${open.length})</button><button class="fbtn" type="button" data-af="all" aria-pressed="${adFilter === 'all'}">All (${fb.length})</button></div>` +
+        (list.length ? list.map(f => `<div class="ad-fb" data-st="${esc(f.status)}"><div class="ad-meta"><span class="chip ${f.kind === 'Problem' ? 'bad' : f.kind === 'Missing implant' ? 'warn' : 'ok'}">${esc(f.kind)}</span><b style="color:var(--fg)">${esc(f.name)}${f.site ? ' · ' + esc(f.site) : ''}</b><span>${ago(f.when)}</span></div><p>${esc(f.text)}</p><div class="ad-meta"><span>${esc(f.page)}</span><span>${esc(f.plat)} ${esc(f.ver)}</span></div><div class="ad-st" role="group" aria-label="Status">${['New', 'Seen', 'Done'].map(x => `<button type="button" data-fr="${f.row}" data-fs="${x}" aria-pressed="${f.status === x}">${x}</button>`).join('')}</div></div>`).join('') : `<div class="ad-empty">${adFilter === 'open' ? 'Nothing waiting. All feedback is marked done.' : 'No feedback yet.'}</div>`)
+      : adTab === 1 ? `<div class="ad-tiles">${[['people', 'people, all time'], ['today', 'active today'], ['d7', 'active, 7 days'], ['d30', 'active, 30 days'], ['opens7', 'opens, 7 days']].map(([k, l]) => `<div class="ad-tile"><b data-n="${s[k]}">0</b><span>${l}</span></div>`).join('')}</div>
+        <div class="ad-card"><h3>Opens per day, last 14 days</h3>${s.days.length ? `<div class="ad-bars">${s.days.map((d, i) => `<i style="height:${Math.round(d.n / max * 100)}%;animation-delay:${i * 40}ms" title="${d.day}: ${d.n}"></i>`).join('')}</div>` : '<p class="fine">Nothing yet.</p>'}</div>
+        <div class="ad-card"><h3>Who uses it most, last 30 days</h3>${rows(s.users, u => `<div><span>${esc(u.name)}</span><i>${u.opens} opens · ${u.views} pages · ${ago(u.last)}</i></div>`)}</div>
+        <div class="ad-card"><h3>Most viewed, last 30 days</h3>${rows(s.pages, p => `<div><span>${esc(p.page)}</span><i>${p.n}</i></div>`)}</div>
+        <div class="ad-card"><h3>Searched but not found</h3>${rows(s.miss, m => `<div><span>${esc(m.term)}</span><i>${m.n} · ${ago(m.last)}</i></div>`)}</div>`
+      : `<div class="ad-card"><h3>Notice banner</h3><form class="form" id="adn" style="max-width:none"><input id="adnt" maxlength="200" placeholder="Shown at the top of the app for everyone. Blank for none." value="${esc(AD.notice)}"><div class="sh-row"><button class="cta" type="submit" id="adns">Save notice</button></div><p class="fine" id="adnm" role="status"></p></form></div>
+        <div class="ad-card"><h3>Look, on this device</h3><div class="ad-row"><span>Classic green colors</span><button type="button" class="ad-sw" role="switch" aria-checked="${skin()}" aria-label="Classic green colors" data-sk></button></div><p class="fine">Off uses the navy and yellow look that matches MR Schedule.</p></div>
+        <div class="ad-card"><h3>Data</h3><div class="linkrow"><a class="cta ghost" href="${esc(AD.sheet)}" target="_blank" rel="noopener">Open the Sheet</a><button class="cta ghost" type="button" data-ar>Refresh</button><button class="cta ghost" type="button" data-ao>Sign out</button></div></div>`;
+    b.innerHTML = seg + body;
+    b.querySelectorAll('[data-n]').forEach(el => { const n = +el.dataset.n, t0 = performance.now(); const step = t => { const k = Math.min(1, (t - t0) / 700), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(n * e); if (k < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); });
+    const nf = $('#adn'); if (nf) nf.addEventListener('submit', ev => { ev.preventDefault(); const go = $('#adns'), m = $('#adnm'); go.disabled = true; post('adminNotice', [{ pin: PIN, text: $('#adnt').value }]).then(r => { go.disabled = false; if (!r || !r.ok) throw 0; AD.notice = r.notice; m.textContent = r.notice ? 'Saved. Techs see it the next time the app checks in.' : 'Banner removed.'; notice({ notice: r.notice, noticeId: r.notice ? r.notice.length + '-' + r.notice.slice(0, 12) : '' }); }).catch(() => { go.disabled = false; m.textContent = 'Could not save. Try again.'; }); });
+  }
+  document.addEventListener('click', ev => { const t = ev.target, at = t.closest('[data-at]'), af = t.closest('[data-af]'), fs = t.closest('[data-fs]');
+    if (at) { adTab = +at.dataset.at; adDraw(); } else if (af) { adFilter = af.dataset.af; adDraw(); }
+    else if (fs) { const row = +fs.dataset.fr, st = fs.dataset.fs, f = AD.feedback.find(x => x.row === row), old = f.status; f.status = st; const card = fs.closest('.ad-fb'); card.dataset.st = st; card.querySelectorAll('[data-fs]').forEach(x => x.setAttribute('aria-pressed', x.dataset.fs === st)); post('adminStatus', [{ pin: PIN, row, status: st }]).then(r => { if (!r || !r.ok) throw 0; }).catch(() => { f.status = old; adDraw(); toast('Could not save that. Try again.'); }); }
+    else if (t.closest('[data-sk]')) { setSkin(!skin()); t.closest('[data-sk]').setAttribute('aria-checked', skin()); setTimeout(movePill, 50); }
+    else if (t.closest('[data-ar]')) adLoad(); else if (t.closest('[data-ao]')) { PIN = ''; AD = null; try { sessionStorage.removeItem('mrfg.pin'); } catch (x) {} adLogin('Signed out.'); } });
+  window.MRFG = { feedback, profile, admin };
 
   /* ---- start ---- */
   foot(); opened(); viewed(); setTimeout(flush, 1500);
