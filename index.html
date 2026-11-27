@@ -2405,7 +2405,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = '', VER = 'v2026.11.27';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
