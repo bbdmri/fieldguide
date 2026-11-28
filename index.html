@@ -657,6 +657,13 @@ body.pg-home #ufoot{display:none}
 /* standalone first paint */
 @keyframes bootin{from{opacity:0;transform:translateY(10px) scale(.985)}} body.boot .gsearch>*{animation:bootin .7s cubic-bezier(.2,.8,.2,1) backwards} body.boot .gsearch>*:nth-child(2){animation-delay:.08s} body.boot .gsearch>*:nth-child(3){animation-delay:.16s} @keyframes bootfade{from{opacity:0}} body.boot .btabs{animation:bootfade .8s ease .25s backwards}
 .gs-tools{display:none;gap:8px;justify-content:center;margin-top:14px} body.pg-home .gs-tools{display:flex} .gs-tools button{border:0;background:none;color:var(--mute);font:500 12.5px var(--f-mono);cursor:pointer;padding:8px 10px;border-radius:8px;transition:color .18s} .gs-tools button:hover{color:var(--accent)}
+
+.updbar{position:fixed;left:12px;right:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40;max-width:520px;margin:0 auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 12px 12px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--accent);box-shadow:0 14px 40px rgba(0,0,0,.45);color:var(--fg);font-size:13.5px;transform:translateY(24px);opacity:0;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.updbar.on{transform:none;opacity:1}.updbar b{display:block;font-weight:800}
+.updbar button{flex:none;border:0;border-radius:999px;padding:10px 18px;background:var(--brand,var(--accent));color:var(--brand-ink,var(--bg));font:700 13.5px var(--f-body);cursor:pointer}
+.updbar button:disabled,#ufoot button.spin,.gs-tools button.spin{opacity:.6}
+.ibtn.spin svg{animation:rfspin .8s linear infinite}@keyframes rfspin{to{transform:rotate(360deg)}}
+.gs-tools{flex-wrap:wrap;row-gap:2px}.gs-tools button{white-space:nowrap}
 /* ===== Standalone look: exact MR Schedule palette. data-skin="green" keeps the original. ===== */
 :root{--ok:var(--accent);--ok-soft:var(--accent-soft);--brand:var(--accent);--brand-ink:var(--accent-ink);--glow:transparent;--vio:var(--rx);--lift:var(--shadow)}
 :root:not([data-skin="green"]){
@@ -783,7 +790,7 @@ details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,
   <div class="navbtns">
     <a class="ibtn" id="nav-back" href="#home" aria-label="Back to the previous menu"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12 4l-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Back</span></a>
     <a class="ibtn" id="nav-home" href="#home" aria-label="Home"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 9.5L10 3l7 6.5V17h-4.5v-5h-5v5H3z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a>
-  <button class="ibtn" id="tg-theme" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 010 13z" fill="currentColor"/></svg></button><button class="ibtn" id="tg-big" type="button" aria-label="Larger text" aria-pressed="false"><b style="font:600 13px var(--f-display)">A+</b></button>
+  <button class="ibtn" id="tg-theme" type="button" aria-label="Switch light or dark"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="1.6"/><path d="M10 3.5a6.5 6.5 0 010 13z" fill="currentColor"/></svg></button><button class="ibtn" id="tg-big" type="button" aria-label="Larger text" aria-pressed="false"><b style="font:600 13px var(--f-display)">A+</b></button><button class="ibtn" id="tg-rf" type="button" data-u="rf" aria-label="Refresh app" title="Refresh app"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M16 10a6 6 0 11-1.76-4.24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M16.5 3.5v3.2h-3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
   <a class="brand" href="#home" aria-label="MR Field Guide home">
     <svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="5" stroke="var(--accent)" stroke-width="1.7"/><circle cx="13" cy="11" r="4.6" stroke="var(--accent)" stroke-width="1.7"/><path d="M7 23h12M13 19v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
@@ -793,7 +800,7 @@ details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,
 </div></header>
 <div class="wrap gsearch" id="gs"><div class="gs-title"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="5" stroke="var(--accent)" stroke-width="1.7"/><circle cx="13" cy="11" r="4.6" stroke="var(--accent)" stroke-width="1.7"/><path d="M7 23h12M13 19v4" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg><span>MR Field Guide</span></div>
 <div class="search big"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="gq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search everything" aria-label="Search the whole guide"><button type="button" id="gqx" class="lqx" aria-label="Clear search" hidden>&#10005;</button></div>
-<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="Pacemaker">Pacemaker</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="in">Install app</button><button type="button" data-u="ad">Admin</button></div></div>
+<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="Pacemaker">Pacemaker</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="in">Install app</button><button type="button" data-u="rf">Refresh app</button><button type="button" data-u="ad">Admin</button></div></div>
 
 <main class="wrap" id="app"></main>
 <nav class="btabs" aria-label="Sections"><a href="#implants" data-tab="implants">Implants</a><a href="#protocols" data-tab="pi">Protocols</a><a href="#fragments" data-tab="fragments">Fragments</a></nav>
@@ -2915,7 +2922,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.28c';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.28d';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
@@ -2974,9 +2981,9 @@ render();
   function notice(r) { const old = $('.notice'); if (!r.notice || LS.get('noticeOff', '') === r.noticeId) { if (old) old.remove(); return; } if (old && old.dataset.id === r.noticeId) return; if (old) old.remove();
     const n = document.createElement('div'); n.className = 'notice'; n.dataset.id = r.noticeId; n.innerHTML = `<div class="wrap"><span>${esc(r.notice)}</span><button type="button" aria-label="Dismiss">&#10005;</button></div>`; n.querySelector('button').onclick = () => { LS.set('noticeOff', r.noticeId); n.classList.add('out'); setTimeout(() => n.remove(), 300); }; document.body.insertBefore(n, document.body.firstChild); requestAnimationFrame(() => n.classList.add('on')); }
   function foot() { const f = $('footer .wrap'); if (!f) return; let b = $('#ufoot'); if (!b) { b = document.createElement('div'); b.id = 'ufoot'; f.appendChild(b); } const m = me();
-    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button>${standalone() ? '' : '<button type="button" data-u="in">Install app</button>'}<button type="button" data-u="ad">Admin</button><span>${VER}</span>`; document.querySelectorAll('.gs-tools [data-u="in"]').forEach(x => { x.hidden = standalone(); }); }
+    b.innerHTML = `<button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">${m.name ? esc(m.name) + (m.site ? ' · ' + esc(m.site) : '') : 'Add your name'}</button>${standalone() ? '' : '<button type="button" data-u="in">Install app</button>'}<button type="button" data-u="rf">Refresh app</button><button type="button" data-u="ad">Admin</button><span>${VER}</span>`; document.querySelectorAll('.gs-tools [data-u="in"]').forEach(x => { x.hidden = standalone(); }); }
   document.addEventListener('click', ev => { const c = ev.target.closest('.gs-chips [data-q]'); if (c) { const q = document.getElementById('gq'); q.value = c.dataset.q; q.dispatchEvent(new Event('input', { bubbles: true })); return; }
-    const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else if (b.dataset.u === 'ad') admin(); else if (b.dataset.u === 'in') install(false); else profile(false); });
+    const b = ev.target.closest('[data-u]'); if (!b) return; if (b.dataset.u === 'fb') feedback(); else if (b.dataset.u === 'ad') admin(); else if (b.dataset.u === 'in') install(false); else if (b.dataset.u === 'rf') refresh(b); else profile(false); });
 
   /* ---- motion: tab pill, direction, ripple, reveal ---- */
   const tabs = $('.btabs'); let pill = null;
@@ -3068,6 +3075,27 @@ render();
   if (!me().name && Date.now() - LS.get('asked', 0) > 3 * 864e5) setTimeout(() => profile(true), 900);
   else if (wantInstall()) setTimeout(() => { if (!$('.sh-wrap') && (location.hash.replace('#', '') || 'home') === 'home') install(true); }, 1600);
   if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+
+  /* ---- refresh and update check ---- */
+  async function latest() { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw 0; return (await r.json()).v; }
+  async function refresh(btn) {
+    const ico = btn && btn.classList.contains('ibtn'); if (btn) { btn.disabled = true; btn.classList.add('spin'); if (!ico) btn.textContent = 'Refreshing…'; }
+    if (!navigator.onLine) { toast('You are offline. Showing the saved copy.'); if (btn) { btn.disabled = false; btn.classList.remove('spin'); if (!ico) btn.textContent = btn.closest('.updbar') ? 'Refresh' : 'Refresh app'; } return; }
+    try { flush(); } catch (e) {}
+    try { if ('serviceWorker' in navigator) { const rs = await navigator.serviceWorker.getRegistrations(); await Promise.all(rs.map(r => r.update().catch(() => {}))); } } catch (e) {}
+    try { if (window.caches) { const ks = await caches.keys(); await Promise.all(ks.map(k => caches.open(k).then(c => c.keys().then(q => Promise.all(q.filter(x => !/\.(jpg|png|woff2)(\?|$)/.test(x.url)).map(x => c.delete(x))))))); } } catch (e) {}
+    const u = new URL(location.href); u.searchParams.set('r', Date.now().toString(36)); location.replace(u.toString());
+  }
+  function updBar(v) { if ($('.updbar')) return; const n = document.createElement('div'); n.className = 'updbar'; n.setAttribute('role', 'status');
+    n.innerHTML = `<span><b>Update ready.</b> New information has been added (${esc(v)}).</span><button type="button">Refresh</button>`; n.querySelector('button').onclick = ev => refresh(ev.currentTarget); document.body.appendChild(n); requestAnimationFrame(() => n.classList.add('on')); }
+  let lastChk = 0;
+  function checkUpd(force) { if (!/^https?:$/.test(location.protocol) || !navigator.onLine) return; const now = Date.now(); if (!force && now - lastChk < 6e4) return; lastChk = now;
+    latest().then(v => { if (!v || v === VER) return; const idle = (location.hash.replace('#', '') || 'home') === 'home' && !$('.sh-wrap') && !(($('#gq') || {}).value); if (idle && LS.get('autoRf', '') !== v) { LS.set('autoRf', v); refresh(); } else updBar(v); }).catch(() => {}); }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpd(false); });
+  window.addEventListener('pageshow', ev => { if (ev.persisted) checkUpd(true); }); window.addEventListener('online', () => checkUpd(true));
+  setInterval(() => { if (!document.hidden) checkUpd(false); }, 15 * 6e4); setTimeout(() => checkUpd(true), 4000);
+  if (new URL(location.href).searchParams.has('r')) { try { const u = new URL(location.href); u.searchParams.delete('r'); history.replaceState(null, '', u.toString()); } catch (e) {} setTimeout(() => toast('Up to date · ' + VER), 600); }
+  window.MRFG.refresh = refresh;
 })();
 </script>
 </body></html>
