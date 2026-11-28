@@ -113,6 +113,14 @@ figcaption b{color:var(--fg);font-weight:600}
 .callout{padding:12px 14px;border-radius:12px;background:var(--warn-soft);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);color:var(--fg);font-size:14px}
 .callout.bad{background:var(--bad-soft);border-color:color-mix(in srgb,var(--bad) 40%,transparent)}
 .callout b{color:var(--warn)} .callout.bad b{color:var(--bad)}
+.edubar{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--bad-soft);border:2px solid var(--bad);color:var(--fg);font-weight:700;font-size:14.5px;line-height:1.4}
+.edubar p{margin:0}.edubar b{font-weight:800;color:var(--bad);display:block;font-size:16px;margin-bottom:2px}
+.edubar .ico{width:30px;height:30px;border-radius:50%;background:var(--bad);color:var(--bg);display:grid;place-items:center;font:800 18px var(--f-mono)}
+.results .edubar{margin:0 0 4px}
+.fvt.edu{border-style:dashed}.fvt.edu .ans{color:var(--fg)}.fvt.edu.no .ans,.fvt.edu.unk .ans{color:var(--mute)}
+.tes.edu{color:var(--bad);font-weight:700}
+.keys.leads li.sub,.keys.team li.sub{list-style:none;margin:6px 0 0 -20px;font:600 11.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.keys.edusteps li{padding-left:2px}
 
 /* stimulators */
 .search{position:relative}
@@ -785,7 +793,7 @@ details.guide>*:not(summary),.ser>.serin{animation:fold .35s cubic-bezier(.2,.8,
 </div></header>
 <div class="wrap gsearch" id="gs"><div class="gs-title"><svg viewBox="0 0 26 26" fill="none" aria-hidden="true"><rect x="2" y="3" width="22" height="16" rx="5" stroke="var(--accent)" stroke-width="1.7"/><circle cx="13" cy="11" r="4.6" stroke="var(--accent)" stroke-width="1.7"/><path d="M7 23h12M13 19v4" stroke="var(--accent)" stroke-width="1.7" stroke-linecap="round"/></svg><span>MR Field Guide</span></div>
 <div class="search big"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.6"/><path d="M14 14l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="gq" type="search" inputmode="search" autocomplete="off" spellcheck="false" placeholder="Search everything" aria-label="Search the whole guide"><button type="button" id="gqx" class="lqx" aria-label="Clear search" hidden>&#10005;</button></div>
-<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="in">Install app</button><button type="button" data-u="ad">Admin</button></div></div>
+<p class="gs-hint">Implants, protocols and fragments. Type a model number, or start with one of these.</p><div class="gs-chips"><button type="button" data-q="Inspire">Inspire</button><button type="button" data-q="Medtronic">Medtronic</button><button type="button" data-q="Cochlear">Cochlear</button><button type="button" data-q="Pacemaker">Pacemaker</button><button type="button" data-q="ALAR">ALAR</button><button type="button" data-q="Bullet">Bullet</button></div><a class="gs-sc" id="gs-sc" href="#scanner"></a><div class="gs-tools"><button type="button" data-u="fb">Send feedback</button><button type="button" data-u="me">Your details</button><button type="button" data-u="in">Install app</button><button type="button" data-u="ad">Admin</button></div></div>
 
 <main class="wrap" id="app"></main>
 <nav class="btabs" aria-label="Sections"><a href="#implants" data-tab="implants">Implants</a><a href="#protocols" data-tab="pi">Protocols</a><a href="#fragments" data-tab="fragments">Fragments</a></nav>
@@ -1479,7 +1487,7 @@ DEVICES.push({ id:'grace-ossicular', mfr:'Grace Medical', fam:'hearing', name:'O
 const MFR_TEL = { 'Medtronic':['Medtronic Patient Services','800-510-6735'], 'NeuroPace':['NeuroPace','866-726-3876'], 'Boston Scientific':['Boston Scientific Neuromodulation','866-789-5899'], 'Nalu (Boston Scientific)':['Boston Scientific Neuromodulation','866-789-5899'],
   'Nevro':['Nevro Technical Services','650-251-0005'], 'Abbott':['Abbott Neuromodulation','800-727-7846'], 'BIOTRONIK':['BIOTRONIK Neuro (Prospera)','877-246-1122'], 'LivaNova':['LivaNova Clinical Technical Services','866-882-8804'],
   'Inspire':['Inspire, health care professional line','844-672-4357'], 'Cochlear':['Cochlear MRI Information Line','866-210-9217'], 'Axonics':['Boston Scientific customer care (general line)','888-272-1001'] };
-function telHtml(d) { const NEURO = ['scs','dbs','sacral','other','pump'], t = !d.noTel && MFR_TEL[d.mfr] && (['Cochlear','Inspire','LivaNova','NeuroPace','Nevro','Axonics'].includes(d.mfr) || NEURO.includes(d.fam)) ? MFR_TEL[d.mfr] : null;
+function telHtml(d) { const NEURO = ['scs','dbs','sacral','other','pump'], t = d.tel ? d.tel : !d.noTel && MFR_TEL[d.mfr] && (['Cochlear','Inspire','LivaNova','NeuroPace','Nevro','Axonics'].includes(d.mfr) || NEURO.includes(d.fam)) ? MFR_TEL[d.mfr] : null;
   return `<div class="telbox"><span class="ico"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 3h3l1.5 4-2 1.2a9 9 0 004.3 4.3l1.2-2 4 1.5v3a1.6 1.6 0 01-1.8 1.6A14 14 0 013.4 4.8 1.6 1.6 0 015 3z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
     ${t ? `<div><b>${t[0]}</b><p>Have the model and serial number from the patient's card ready.</p></div><a class="cta" href="tel:+1${t[1].replace(/-/g, '')}">${t[1]}</a>` : `<div><b>Manufacturer phone</b><p>No number was confirmed for ${d.mfr}. Use the one printed on the patient's ID card.</p></div>`}</div>`; }
 /* two implants in one patient */
@@ -1495,13 +1503,265 @@ function cmpHtml(a, b) {
       ${rows.map(k => `<div class="cr"><span class="k">${CL[k]}</span><div>${a.cond[k] || 'Not stated'}</div><div>${b.cond[k] || 'Not stated'}</div></div>`).join('')}</div></div>`;
 }
 
+/* Added Nov 28, 2026. Cardiac implantable electronic devices: pacemakers, CRT, ICDs, leadless and subcutaneous systems, with their leads.
+   Education and research only. TGH Imaging does not scan these devices. Every entry states what was read and where. */
+FAMS.cied = 'Pacemakers and defibrillators';
+STATUS.edu = ['Education only', 'bad'];
+const EDU_NOTE = '<b>TGH Imaging does not scan pacemakers or defibrillators.</b> Everything on this page is for education and research only. It is not a TGH scanning procedure.';
+const eduBar = () => `<div class="edubar" role="note"><span class="ico" aria-hidden="true">!</span><p>${EDU_NOTE}</p></div>`;
+const FL_LAB = { lab:'Labeled', some:'Some models', no:'Not labeled', unk:'Not confirmed' };
+const HRS_TEAM = 'HRS 2017 consensus: staff trained in advanced cardiac life support are present, with ECG and pulse oximetry running for the whole exam.';
+const ROLE_NOTE = 'The labeling names roles, not job titles. Sites usually fill them with a cardiac nurse and the cardiac device (EP) team.';
+const HRS_LINK = { label:'HRS 2017 consensus on MRI and cardiac devices', url:'https://pubmed.ncbi.nlm.nih.gov/28502708/' };
+const CIED_STOP = ['The generator and every lead are not all on the same manufacturer\'s MR Conditional list', 'An abandoned, capped, fractured or epicardial lead, or a lead adaptor or extender, is present', 'Leads implanted or revised less than about 6 weeks ago', 'The device has not been checked and programmed for MRI by cardiology today', 'No one is present who can monitor the heart rhythm and run a resuscitation'];
+const cied = o => Object.assign({ fam:'cied', edu:true, status:'edu', noSim:true, ctrl:'clinic', ver:'Nov 28, 2026', stop:CIED_STOP }, o);
+
+/* ---------- Medtronic ---------- */
+const MDT_TEL = ['Medtronic (number on the SureScan pages)', '800-328-2518'];
+const MDT_LINKS = [{ label:'Medtronic MR Conditional search tool', url:'https://www.medtronic.com/en-us/healthcare-professionals/mri-resources/mr-conditional-search-tool.html' }, { label:'Medtronic SureScan product listing', url:'https://medtronic.com/us-en/healthcare-professionals/mri-resources/implantable-cardiac-devices/product-listing-default.html' }, { label:'Medtronic SureScan patient scanning process', url:'https://medtronic.com/ca-en/healthcare-professionals/mri-surescan/implantable-cardiac-devices/patient-scanning-process.html' }, { label:'Medtronic cardiac devices and MRI', url:'https://www.medtronic.com/en-us/healthcare-professionals/mri-resources/implantable-cardiac-devices.html' }, HRS_LINK];
+const MDT_SCAN = { Scanner:'Horizontal field, cylindrical bore, 1.5 T or 3 T. Spatial gradient 20 T/m (2000 G/cm) or less.', RF:'1.5 T: Normal Operating Mode, whole-body SAR 2.0 W/kg or less, head SAR 3.2 W/kg or less. 3 T: B1+rms 2.8 µT or less when the isocenter is below C7. No B1+rms limit when the isocenter is at or above C7.', Gradients:'Slew rate 200 T/m/s or less per axis.' };
+const MDT_PT = 'A complete SureScan system: SureScan generator with SureScan leads. Left or right pectoral implant. No abandoned leads, lead extenders or adaptors. No broken leads or intermittent contact. MRI is not recommended during lead maturation, about 6 weeks after implant. In pacemaker-dependent patients, RV capture threshold 2.0 V at 0.4 ms or less. No diaphragmatic stimulation at 5.0 V and 1.0 ms.';
+const MDT_NOTE = 'RF and gradient numbers are from Medtronic\'s general SureScan scanning process page, not from each model\'s MRI technical manual. Model and lead lists are from the SureScan product listing. Some listed models are sold only outside the US.';
+const MDT_STEPS = d => ['Radiology asks cardiology for clearance: the SureScan programming order and the conditions for use, which state 1.5 T or 3 T.', 'A health professional is scheduled to watch the heart rate, and a trained cardiology professional is scheduled to program the device.', 'Before the scan, cardiology checks the system and programs MRI SureScan mode on. ' + d, 'The technologist confirms the scanner meets the limits, then scans with visual and verbal contact and heart rate monitoring.', 'Straight after the scan, the cardiology professional programs the device back to its previous settings, which turns SureScan off.'];
+const MDT_TEAM = d => ['A trained cardiology professional to program SureScan on before and off after', 'A health professional who has completed radiology SureScan training', 'A health professional watching the heart rate by pulse oximetry or ECG', d, HRS_TEAM, ROLE_NOTE];
+const MDT_PLEADS = ['CapSureFix Novus MRI 4076, 5076', 'CapSureFix MRI 5086MRI', 'CapSure Sense MRI 4074, 4574', 'CapSure Z Novus 5054, 5554 (outside the US)', 'SelectSecure MRI 3830'];
+const MDT_LV = ['Attain Ability MRI 4196', 'Attain Ability Plus MRI 4296', 'Attain Ability Straight MRI 4396', 'Attain Performa MRI 4298', 'Attain Performa Straight MRI 4398', 'Attain Performa S MRI 4598', 'Attain Stability Quad MRI 4798', 'Attain Stability 4796 (outside the US)'];
+const MDT_DF = ['Sprint Quattro MRI 6946M (DF4)', 'Sprint Quattro Secure MRI 6947 (DF-1), 6947M (DF4)', 'Sprint Quattro Secure S MRI 6935 (DF-1), 6935M (DF4)', 'A single-coil DF-1 lead needs a DF-1 pin plug (model 6725) in the SVC port'];
+
+DEVICES.push(
+cied({ id:'mdt-ss-pm', mfr:'Medtronic', name:'SureScan pacemakers', tel:MDT_TEL,
+  models:['A3SR01','A2DR01','A3DR01','EN1SR01','EN1DR01','ATSR01','ATDR01','ATDRL1','ATDRS1','X1SR01','X2SR01','X3SR01','X1DR01','X2DR01','X3DR01','W1SR01','W2SR01','W3SR01','W1DR01','W2DR01','W3DR01','SPSR01','SPDR01','SPDRL1','RVDR01','EMDR01'],
+  kw:'pacemaker ppm cardiac surescan advisa ensura attesta astra azure sphera revo enrhythm medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All SureScan pacemakers.'], '3':['some','Most SureScan pacemakers. Revo MRI is 1.5 T only.'] },
+  sum:'Advisa, Ensura, Attesta, Astra, Azure, Sphera, Revo and EnRhythm MRI pacemakers. MR Conditional only as a complete SureScan system, with SureScan mode programmed on by cardiology.',
+  cond:Object.assign({}, MDT_SCAN, { Device:'MRI SureScan mode on. Advisa MRI: bipolar pacing polarity. Advisa MRI and Revo MRI: lead impedance between 200 and 1500 ohms.', Patient:MDT_PT, After:'A trained professional programs the device back to its previous settings.' }),
+  leads:MDT_PLEADS, team:MDT_TEAM('An external defibrillator nearby'), steps:MDT_STEPS('Cardiology chooses the pacing mode used during the scan.'),
+  note:MDT_NOTE, links:MDT_LINKS, ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after. The patient cannot do this.' }),
+
+cied({ id:'mdt-ss-crtp', mfr:'Medtronic', name:'SureScan CRT-P (Percepta, Serena, Solara)', tel:MDT_TEL,
+  models:['W1TR01','W1TR04','W4TR01','W4TR04','W1TR02','W1TR05','W4TR02','W4TR05','W1TR03','W1TR06','W4TR03','W4TR06'],
+  kw:'pacemaker crt crtp biventricular resynchronization cardiac surescan percepta serena solara medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','SureScan CRT-P systems.'], '3':['lab','SureScan CRT-P systems, with the B1+rms limit below C7.'] },
+  sum:'Three-lead pacemakers for heart failure. MR Conditional only as a complete SureScan system, including a SureScan left ventricular lead.',
+  cond:Object.assign({}, MDT_SCAN, { Device:'MRI SureScan mode on. Atrial and RV pacing polarity bipolar while it is on.', Patient:MDT_PT, After:'A trained professional programs the device back to its previous settings.' }),
+  leads:MDT_PLEADS.concat(['Left ventricle:'], MDT_LV), team:MDT_TEAM('An external defibrillator nearby'), steps:MDT_STEPS('Cardiology chooses the pacing mode used during the scan.'),
+  note:MDT_NOTE, links:MDT_LINKS, ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after.' }),
+
+cied({ id:'mdt-micra', mfr:'Medtronic', name:'Micra leadless pacemakers', tel:MDT_TEL, models:['MC1VR01','MC2VR01','MC1AVR1','MC2AVR1'],
+  kw:'pacemaker leadless micra vr av vr2 av2 transcatheter capsule cardiac surescan medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','Micra VR, AV, VR2 and AV2.'], '3':['lab','Micra VR, AV, VR2 and AV2. Medtronic lists VR2 and AV2 for 3 T and below, including low field.'] },
+  sum:'A capsule pacemaker inside the right ventricle. No leads and no chest pocket. Medtronic lists it for 1.5 T and 3 T. The SAR and gradient limits were not read for this guide.',
+  cond:{ Scanner:'Horizontal field, cylindrical bore, 1.5 T or 3 T.', RF:'Not read. The limits are in the Micra MRI technical manual.', Device:'MRI SureScan mode on, where applicable. Pacing amplitude 4.5 V or less at the programmed pulse width. Device within its projected service life.', Patient:'No abandoned leads. No diaphragmatic stimulation with SureScan on.', After:'A trained professional programs the device back to its previous settings.' },
+  leads:['None. The electrodes are on the capsule.'], team:MDT_TEAM('An external defibrillator nearby'), steps:MDT_STEPS('Cardiology chooses the pacing mode used during the scan.'),
+  note:'Headline only. Field strengths are from the Micra MRI safety page and the device conditions from Medtronic\'s cardiac MRI page. The RF, gradient and scan time limits were not read.',
+  links:[MDT_LINKS[0], { label:'Medtronic Micra MRI safety', url:'https://www.medtronic.com/us-en/healthcare-professionals/products/cardiac-rhythm/pacemakers/micra-pacing-system/mri-safety.html' }, MDT_LINKS[3], HRS_LINK], ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after.' }),
+
+cied({ id:'mdt-ss-icd', mfr:'Medtronic', name:'SureScan ICDs', tel:MDT_TEL,
+  models:['DVPA2D1','DVPA2D4','DVPB3D1','DVPB3D4','DVPC3D1','DVPC3D4','DVMB1D1','DVMB1D4','DVMB2D1','DVMB2D4','DVMC3D1','DVMC3D4','DVME3D1','DVME3D4','DVMD3D1','DVMD3D4','DVFB1D1','DVFB1D4','DVFC3D1','DVFC3D4','DVFB2D1','DVFB2D4','DDPA2D1','DDPA2D4','DDPB3D1','DDPB3D4','DDPC3D1','DDPC3D4','DDMB1D1','DDMB1D4','DDMB2D1','DDMB2D4','DDMC3D1','DDMC3D4','DDME3D1','DDME3D4','DDMD3D1','DDMD3D4'],
+  kw:'defibrillator icd aicd cardioverter cardiac surescan cobalt crome evera mirro primo visia medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','SureScan ICD systems.'], '3':['lab','SureScan ICD systems, with the B1+rms limit below C7.'] },
+  sum:'Cobalt XT, Cobalt, Crome, Evera MRI, Mirro MRI, Primo MRI and Visia AF MRI defibrillators. The external defibrillator has to be immediately available for as long as SureScan is on.',
+  cond:Object.assign({}, MDT_SCAN, { Device:'MRI SureScan mode on, programmed by cardiology. The patient is monitored for the entire time it is on.', Patient:MDT_PT + ' A single-coil DF-1 lead needs a DF-1 pin plug in the SVC port.', After:'A trained professional programs the device back to its previous settings.' }),
+  leads:MDT_DF.concat(['Pacing leads:'], MDT_PLEADS), team:MDT_TEAM('An external defibrillator immediately available for the entire time SureScan is on'), steps:MDT_STEPS('Monitoring starts now and continues until SureScan is off.'),
+  note:MDT_NOTE, links:MDT_LINKS, ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after. The patient is monitored the whole time.' }),
+
+cied({ id:'mdt-ss-crtd', mfr:'Medtronic', name:'SureScan CRT-D', tel:MDT_TEL,
+  models:['DTPA2D1','DTPA2D4','DTPA2Q1','DTPA2QQ','DTPB2D1','DTPB2D4','DTPB2Q1','DTPB2QQ','DTPC2D1','DTPC2D4','DTPC2Q1','DTPC2QQ','DTMB1D1','DTMB1D4','DTMB1Q1','DTMB1QQ','DTMB2D1','DTMB2D4','DTMB2Q1','DTMB2QQ','DTMA1D1','DTMA1D4','DTMA1Q1','DTMA1QQ','DTMA2D1','DTMA2D4','DTMA2Q1','DTMA2QQ','DTMC1D1','DTMC1QQ','DTMC2D1','DTMC2D4','DTMC2QQ'],
+  kw:'defibrillator crt crtd biventricular resynchronization icd cardiac surescan cobalt crome amplia claria compia medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','SureScan CRT-D systems.'], '3':['lab','SureScan CRT-D systems, with the B1+rms limit below C7.'] },
+  sum:'Cobalt XT HF, Cobalt HF, Crome HF, Amplia MRI, Claria MRI and Compia MRI. A defibrillator with a third lead on the left ventricle.',
+  cond:Object.assign({}, MDT_SCAN, { Device:'MRI SureScan mode on, programmed by cardiology. The patient is monitored for the entire time it is on.', Patient:MDT_PT + ' A single-coil DF-1 lead needs a DF-1 pin plug in the SVC port.', After:'A trained professional programs the device back to its previous settings.' }),
+  leads:MDT_DF.concat(['Left ventricle:'], MDT_LV, ['Pacing leads:'], MDT_PLEADS), team:MDT_TEAM('An external defibrillator immediately available for the entire time SureScan is on'), steps:MDT_STEPS('Monitoring starts now and continues until SureScan is off.'),
+  note:MDT_NOTE, links:MDT_LINKS, ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after. The patient is monitored the whole time.' }),
+
+cied({ id:'mdt-aurora', mfr:'Medtronic', name:'Aurora EV-ICD', tel:MDT_TEL, models:['DVEA3E4','EV2401'],
+  kw:'defibrillator icd extravascular ev-icd aurora epsila substernal cardiac surescan medtronic heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','When the conditions for use are met.'], '3':['lab','When the conditions for use are met.'] },
+  sum:'A defibrillator with its lead under the breastbone, outside the heart and veins. With SureScan on it does not pace and does not detect arrhythmias. Do not scan pacemaker-dependent patients.',
+  cond:{ Scanner:'1.5 T or 3 T when the conditions for use are met. The RF and gradient limits were not read.', Device:'MRI SureScan mode on. Arrhythmia detection is off and the device provides no pacing while it is on. Device within its projected service life.', Patient:'Complete system only: Aurora DVEA3E4 with the Epsila EV lead EV2401. No abandoned leads, extenders or adaptors. No broken leads. Not pacemaker dependent. Scans during lead maturation are not recommended.', After:'A trained professional programs SureScan off.' },
+  leads:['Epsila EV MRI SureScan EV2401 (EV4 connector)'], team:MDT_TEAM('An external defibrillator immediately available for the entire time SureScan is on'), steps:MDT_STEPS('Detection and pacing are off from this point.'),
+  note:'Headline only. Read from the Aurora EV-ICD product page. The RF, gradient and scan time limits are in the Aurora MRI technical manual and were not read.',
+  links:[MDT_LINKS[0], { label:'Medtronic Aurora EV-ICD system', url:'https://www.medtronic.com/en-us/healthcare-professionals/products/cardiac-rhythm/implantable-cardioverter-defibrillators/aurora-ev-icd-system.html' }, MDT_LINKS[1], HRS_LINK], ctrlTxt:'Cardiology programs MRI SureScan mode on before the scan and off after. The device gives no pacing or shock while it is on.' })
+);
+
+/* ---------- Boston Scientific ---------- */
+const BSC_TEL = ['Boston Scientific MRI Hotline', '844-427-2674'];
+const BSC_L = [{ label:'Boston Scientific ImageReady model lookup', url:'https://www.bostonscientific.com/imageready/en-US/model-lookup.html' }, { label:'ImageReady pacing MRI technical guide', url:'https://www.bostonscientific.com/content/dam/elabeling/crm/pr/359259-054_IMAGEREADY_MRITG_en_S.pdf' }, { label:'ImageReady defibrillation MRI technical guide', url:'https://www.bostonscientific.com/content/dam/elabeling/crm/pr/360205-037_ImageReady_MRITG_en_S.pdf' }, { label:'ImageReady reference guide and checklists', url:'https://www.bostonscientific.com/content/dam/ImageReady/English/Documents/BostonScientific_MRI-Reference-Guide-and-Cardiology-Radiology-Checklist.pdf' }, HRS_LINK];
+const BSC_NOTE = 'Read from Boston Scientific technical guide copies on its e-labeling site that are stamped as superseded versions, and from the US model lookup page, which is dated August 2019. Newer models and limits may exist. Use the model lookup for the current answer.';
+const BSC_PT = 'Boston Scientific generator with Boston Scientific MR Conditional leads only, every port filled by a lead or port plug. Left or right pectoral implant. At least 6 weeks since implant or any lead revision. No other active or abandoned cardiac implants, adaptors or extenders. No fractured lead. No fever or compromised thermoregulation. Supine or prone only.';
+const BSC_COIL = 'No positioning limit inside the integrated body coil. Receive-only coils are unrestricted. Local transmit or transmit/receive coils must not sit directly over the system.';
+const BSC_PLEADS = ['INGEVITY MRI 7731, 7732, 7735, 7736, 7740, 7741, 7742', 'INGEVITY+ 7840, 7841, 7842', 'FINELINE II Sterox 4456 to 4459, 4479, 4480', 'FINELINE II Sterox EZ 4469 to 4474', 'IS-1 port plug 7145'];
+const BSC_TEAM = d => ['Cardiology to program MRI Protection Mode with the programmer and to check the device after', 'Medical personnel skilled in CPR, present during the scan', 'An external defibrillator present during the scan', d, HRS_TEAM, ROLE_NOTE];
+const BSC_STEPS = (a, b) => ['Cardiology confirms a complete ImageReady system and every cardiology condition of use. If any condition is not met the scan is off label.', 'Cardiology programs MRI Protection Mode with the wand and sets the time-out. A report with the time-out expiry is printed for radiology.', a, 'The technologist confirms the scanner limits, scans, and gets the patient out of the scanner before the time-out expires.', b];
+DEVICES.push(
+cied({ id:'bsc-ir-pm', mfr:'Boston Scientific', name:'ImageReady pacemakers', tel:BSC_TEL,
+  models:['L110','L111','L131','L210','L211','L231','L310','L311','L331','J065','J066','J067','J175','J176','J177','J275','J276','J277','J279','K275','K277'],
+  kw:'pacemaker ppm cardiac imageready accolade essentio proponent vitalio ingenio advantio formio boston scientific heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All ImageReady pacemakers.'], '3':['some','ACCOLADE MRI, ESSENTIO MRI and PROPONENT MRI. ADVANTIO, INGENIO, VITALIO and FORMIO MRI are 1.5 T only.'] },
+  sum:'ACCOLADE, ESSENTIO, PROPONENT, VITALIO, INGENIO, ADVANTIO and FORMIO MRI pacemakers. MR Conditional only with Boston Scientific MR Conditional leads and with MRI Protection Mode on.',
+  cond:{ Scanner:'Horizontal closed bore, 1.5 T or 3 T depending on the model. Spatial gradient 50 T/m (5000 G/cm) or less.', Coil:BSC_COIL, RF:'Normal Operating Mode: whole-body SAR 2.0 W/kg or less, head SAR 3.2 W/kg or less. First Level Controlled mode, whole-body SAR up to 4.0 W/kg, only when every lead is INGEVITY MRI or INGEVITY+.', Gradients:'Slew rate 200 T/m/s or less per axis.',
+    Device:'MRI Protection Mode on. Bipolar pacing, or pacing off. Time-out choices are Off, 3, 6, 9, 12, 24 or 48 hours, with 24 hours as the nominal.', Patient:BSC_PT + ' In pacing-dependent patients, RA and RV threshold 2.0 V or less.', After:'The device leaves MRI Protection Mode at the time-out or when cardiology exits it with the programmer. Cardiology then evaluates the device.' },
+  leads:BSC_PLEADS.concat(['VITALIO MRI is MR Conditional only with INGEVITY MRI or INGEVITY+ leads']), team:BSC_TEAM('Someone watching pulse oximetry and/or ECG during the scan'),
+  steps:BSC_STEPS('Pulse oximetry and/or ECG monitoring runs during the scan.', 'Cardiology returns the device to its normal settings, or it returns at the time-out, and the device is evaluated.'),
+  note:BSC_NOTE, links:BSC_L, ctrlTxt:'Cardiology programs MRI Protection Mode with the programmer. It ends at a set time-out or when cardiology exits it.' }),
+
+cied({ id:'bsc-ir-crtp', mfr:'Boston Scientific', name:'ImageReady CRT-P (VALITUDE X4, VISIONIST X4)', tel:BSC_TEL, models:['U128','U228'],
+  kw:'pacemaker crt crtp biventricular resynchronization cardiac imageready valitude visionist boston scientific heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','VALITUDE X4 and VISIONIST X4.'], '3':['lab','Listed as 1.5 T or 3 T on the US model lookup. Some lead combinations are Normal Operating Mode only.'] },
+  sum:'Three-lead pacemakers for heart failure. MR Conditional only with Boston Scientific MR Conditional leads, including an ACUITY X4 left ventricular lead.',
+  cond:{ Scanner:'Horizontal closed bore, 1.5 T or 3 T. Spatial gradient 50 T/m (5000 G/cm) or less.', Coil:BSC_COIL, RF:'Normal Operating Mode: whole-body SAR 2.0 W/kg or less, head SAR 3.2 W/kg or less. Some CRT-P combinations are Normal Operating Mode only.', Gradients:'Slew rate 200 T/m/s or less per axis.',
+    Device:'MRI Protection Mode on. RA and RV leads bipolar, or pacing off. Time-out nominal 24 hours.', Patient:BSC_PT + ' In pacing-dependent patients, RA and RV threshold 2.0 V or less.', After:'The device leaves MRI Protection Mode at the time-out or when cardiology exits it. Cardiology then evaluates the device.' },
+  leads:BSC_PLEADS.concat(['Left ventricle: ACUITY X4 4671, 4672, 4674, 4675, 4677, 4678', 'IS4 port plug 7148']), team:BSC_TEAM('Someone watching pulse oximetry and/or ECG during the scan'),
+  steps:BSC_STEPS('Pulse oximetry and/or ECG monitoring runs during the scan.', 'Cardiology returns the device to its normal settings, or it returns at the time-out, and the device is evaluated.'),
+  note:BSC_NOTE, links:BSC_L, ctrlTxt:'Cardiology programs MRI Protection Mode with the programmer.' }),
+
+cied({ id:'bsc-ir-icd', mfr:'Boston Scientific', name:'ImageReady ICDs', tel:BSC_TEL,
+  models:['D532','D533','D520','D521','D432','D433','D420','D421','D232','D233','D220','D221','D412','D413','D400','D401','D512','D513','D500','D501','D332','D333','D320','D321','D120','D121','D174','D175','D176','D177','D044','D045','D046','D047','D150','D151','D152','D153','D020','D021','D022','D023','D140','D141','D142','D143','D010','D011','D012','D013','D050','D051','D052','D053','D000','D001','D002','D003'],
+  kw:'defibrillator icd aicd cardioverter cardiac imageready resonate vigilant perciva charisma momentum autogen dynagen inogen origen boston scientific heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All ImageReady ICDs.'], '3':['some','Only D232, D233, D332, D333, D412, D413, D432, D433, D512, D513, D532 and D533, with 3 T labeled leads. All others are 1.5 T only.'] },
+  sum:'RESONATE, VIGILANT, PERCIVA, CHARISMA, MOMENTUM, AUTOGEN, DYNAGEN, INOGEN and ORIGEN defibrillators. Shock therapy is off in MRI Protection Mode, so the patient is monitored the whole time it is on.',
+  cond:{ Scanner:'Horizontal closed bore. 1.5 T for all, 3 T for some models. Spatial gradient 50 T/m in the technical guide read. An older edition lists 20 T/m.', Coil:BSC_COIL, RF:'1.5 T: Normal Operating Mode, whole-body SAR 2.0 W/kg or less, head SAR 3.2 W/kg or less. 3 T with the isocenter at or above C7: Normal or First Level Controlled mode. 3 T with the isocenter below C7: B1+rms 2.8 µT or less. If the scanner cannot display B1+rms, that position is not scanned at 3 T.', Gradients:'Slew rate 200 T/m/s or less per axis.',
+    Device:'MRI Protection Mode on. Tachycardia detection and therapy are suspended. Pacing is off, or asynchronous for pacing-dependent patients. Time-out choices are Off, 3, 6, 9 or 12 hours, with 6 hours as the nominal.', Patient:BSC_PT + ' The patient must be judged able to go without tachycardia protection for the whole time in MRI Protection Mode.', After:'Cardiology exits MRI Protection Mode and runs lead impedance, threshold and sensing tests. The beeper permanently loses volume after MRI and is tested with a magnet.' },
+  leads:['ENDOTAK RELIANCE 4-SITE (DF4), models 0262 to 0296', 'RELIANCE 4-FRONT (DF4), models 0636 to 0696', 'ENDOTAK RELIANCE (DF-1), models 0127 to 0187, 1.5 T only', 'Atrial: INGEVITY MRI 7735, 7736, 7740 to 7742', 'Atrial: INGEVITY+ 7840 to 7842', 'Atrial: FINELINE II 4469 to 4474, 4479, 4480', 'Port plugs 7145, 7148 and 6996 (1.5 T only)'],
+  team:BSC_TEAM('Continuous pulse oximetry and ECG for the whole time in MRI Protection Mode, with backup therapy available. If pacing is off, a programmer stays powered on near the MRI room'),
+  steps:BSC_STEPS('Continuous pulse oximetry and ECG start as soon as MRI Protection Mode is on, with voice and visual contact. The external defibrillator and CPR-skilled staff stay with the patient.', 'Cardiology exits MRI Protection Mode, tests the system and the beeper, and monitoring continues until normal operation is back.'),
+  note:BSC_NOTE, links:[BSC_L[0], BSC_L[2], BSC_L[3], HRS_LINK], ctrlTxt:'Cardiology programs MRI Protection Mode with the programmer. Shock therapy is off until it is exited or times out.' }),
+
+cied({ id:'bsc-ir-crtd', mfr:'Boston Scientific', name:'ImageReady CRT-D', tel:BSC_TEL,
+  models:['G547','G537','G548','G528','G524','G525','G447','G437','G448','G428','G424','G425','G247','G237','G248','G228','G224','G225','G347','G337','G348','G328','G324','G325','G128','G138','G124','G125','G177','G179','G172','G173','G156','G158','G150','G151','G146','G148','G140','G141','G056','G058','G050','G051'],
+  kw:'defibrillator crt crtd biventricular resynchronization icd cardiac imageready resonate vigilant charisma momentum autogen dynagen inogen origen boston scientific heart', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All ImageReady CRT-Ds.'], '3':['some','Only G537, G547, G437, G447, G237, G247, G337 and G347, with 3 T labeled leads. All others are 1.5 T only.'] },
+  sum:'RESONATE, VIGILANT, CHARISMA, MOMENTUM, AUTOGEN, DYNAGEN, INOGEN and ORIGEN CRT-Ds. A defibrillator with a third lead on the left ventricle. Shock therapy is off in MRI Protection Mode.',
+  cond:{ Scanner:'Horizontal closed bore. 1.5 T for all, 3 T for some models. Spatial gradient 50 T/m in the technical guide read. An older edition lists 20 T/m.', Coil:BSC_COIL, RF:'1.5 T: Normal Operating Mode, whole-body SAR 2.0 W/kg or less, head SAR 3.2 W/kg or less. 3 T with the isocenter at or above C7: Normal or First Level Controlled mode. 3 T with the isocenter below C7: B1+rms 2.8 µT or less.', Gradients:'Slew rate 200 T/m/s or less per axis.',
+    Device:'MRI Protection Mode on. Tachycardia therapy suspended. Pacing and CRT are off, or asynchronous for pacing-dependent patients. Time-out nominal 6 hours.', Patient:BSC_PT + ' The patient must be judged able to go without tachycardia protection for the whole time in MRI Protection Mode.', After:'Cardiology exits MRI Protection Mode and tests the system. The beeper permanently loses volume after MRI.' },
+  leads:['ENDOTAK RELIANCE 4-SITE (DF4), models 0262 to 0296', 'RELIANCE 4-FRONT (DF4), models 0636 to 0696', 'ENDOTAK RELIANCE (DF-1), models 0127 to 0187, 1.5 T only', 'Left ventricle: ACUITY X4 4671, 4672, 4674, 4675, 4677, 4678', 'Left ventricle: ACUITY Spiral 4591 to 4593 and EASYTRAK 2 4542 to 4544, 1.5 T only', 'Atrial: INGEVITY MRI, INGEVITY+ and FINELINE II as for ICDs'],
+  team:BSC_TEAM('Continuous pulse oximetry and ECG for the whole time in MRI Protection Mode, with backup therapy available. If pacing is off, a programmer stays powered on near the MRI room'),
+  steps:BSC_STEPS('Continuous pulse oximetry and ECG start as soon as MRI Protection Mode is on. The external defibrillator and CPR-skilled staff stay with the patient.', 'Cardiology exits MRI Protection Mode, tests the system and the beeper, and monitoring continues until normal operation is back.'),
+  note:BSC_NOTE, links:[BSC_L[0], BSC_L[2], BSC_L[3], HRS_LINK], ctrlTxt:'Cardiology programs MRI Protection Mode with the programmer. Shock therapy is off until it is exited or times out.' }),
+
+cied({ id:'bsc-emblem', mfr:'Boston Scientific', name:'EMBLEM and EMBLEM MRI S-ICD', tel:BSC_TEL, models:['A209','A219','3010','3400','3401','3501'],
+  kw:'defibrillator icd sicd s-icd subcutaneous emblem cameron q-trak cardiac imageready boston scientific heart', fields:['1.5'],
+  fl:{ '1.5':['lab','EMBLEM A209 and EMBLEM MRI A219 with any S-ICD electrode.'], '3':['no','1.5 T only.'] },
+  sum:'A defibrillator under the skin at the side of the chest, with its electrode beside the breastbone. Nothing in the heart. 1.5 T only, with shock therapy off in MRI Protection Mode.',
+  cond:{ Scanner:'1.5 T only.', RF:'Whole-body SAR 2.0 W/kg or less. Head SAR 3.2 W/kg or less.', Time:'Boston Scientific states no time restriction for full-body scans.', Device:'MRI Protection Mode on, set with the programmer, with an automatic time-out. Shock therapy is off while it is on.', Patient:'EMBLEM or EMBLEM MRI generator with an S-ICD electrode. The slew rate, spatial gradient and patient conditions were not read. They are in the S-ICD MRI technical guide.', After:'Cardiology confirms the device is out of MRI Protection Mode. The beeper may no longer work after the scan.' },
+  leads:['EMBLEM S-ICD electrodes 3400, 3401, 3501', 'Cameron Q-TRAK electrode 3010'],
+  team:BSC_TEAM('Continuous pulse oximetry and/or ECG for the whole time in MRI Protection Mode, with backup therapy available'),
+  steps:BSC_STEPS('Monitoring starts as soon as MRI Protection Mode is on. The external defibrillator and CPR-skilled staff stay with the patient.', 'Cardiology exits MRI Protection Mode or confirms the time-out, and checks the beeper.'),
+  note:'Field strength, SAR and electrode list are from the Boston Scientific EMBLEM MRI page. Staffing and monitoring are from the ImageReady checklist document.',
+  links:[BSC_L[0], { label:'Boston Scientific EMBLEM MRI S-ICD and MRI', url:'https://bostonscientific.com/imageready/en-US/emblem-mri-home.html' }, BSC_L[3], HRS_LINK], ctrlTxt:'Cardiology programs MRI Protection Mode with the programmer. Shock therapy is off until it is exited or times out.' })
+);
+
+/* ---------- Abbott (St. Jude Medical) ---------- */
+const ABT_TEL = ['Abbott cardiac technical support, 24 hours', '800-722-3774'];
+const ABT_L = [{ label:'Abbott MRI product search (mri.merlin.net)', url:'https://mri.merlin.net/' }, { label:'Abbott MRI Ready', url:'https://cardiovascular.abbott/mriready' }, { label:'Abbott MRI-Ready Systems Manual, ICD and CRT-D, 2023', url:'https://manuals.eifu.abbott/content/dam/av/manuals-eifu/global/US/en/ARTEN600261417_A.pdf' }, { label:'St. Jude Medical MRI-Ready Systems Manual, 2016', url:'https://www.cardiovascular.abbott/content/dam/cv/cardiovascular/pdf/guides/2b323673-151a-480a-9f93-06c2433ca230.pdf' }, HRS_LINK];
+const ABT_TEAM = d => ['A device physician or clinician to program MRI Settings before the scan and disable them straight after', 'Continuous hemodynamic monitoring with more than one method where possible: ECG, pulse oximetry, noninvasive blood pressure', d, 'The Merlin programmer, MRI Activator and AVEIR Link Module are MR Unsafe and stay out of the scanner room', HRS_TEAM, ROLE_NOTE];
+const ABT_STEPS = ['Cardiology and radiology each confirm the generator and lead combination on Abbott\'s product search. A model or lead length that is not listed is not MR Conditional.', 'Cardiology interrogates the device, prints the permanent settings, checks that no adverse condition is present and programs MRI Settings.', 'The technologist takes the scan parameters for that exact generator and lead combination from the manual tables, and confirms MRI Settings are on from the MRI summary report.', 'The scan runs with continuous hemodynamic monitoring and verbal contact. If the patient\'s status is compromised, the scan stops.', 'Straight after, cardiology disables MRI Settings, confirms the permanent settings and checks capture thresholds.'];
+DEVICES.push(
+cied({ id:'abt-mri-pm', mfr:'Abbott', name:'MRI Ready pacemakers', tel:ABT_TEL, models:['PM1124','PM1224','PM2124','PM2224','PM1272','PM2272','PM1172','PM2172','PM1162','PM2162','PM1140','PM1152','PM2140','PM2152'],
+  kw:'pacemaker ppm cardiac mri ready accent assurity endurity st jude sjm abbott heart tendril isoflex', fields:['1.5'],
+  fl:{ '1.5':['lab','Accent MRI, Assurity MRI, Endurity MRI, Endurity and Endurity Core, with a listed lead and lead length.'], '3':['unk','3 T was not in the manual read for this guide. Check Abbott\'s product search.'] },
+  sum:'Accent MRI, Assurity MRI, Endurity MRI, Endurity and Endurity Core pacemakers. The allowed scan region and RF mode depend on which lead is attached.',
+  cond:{ Scanner:'Cylindrical bore, horizontal field, 1.5 T in the manual read. Spatial gradient 30 T/m (3000 G/cm) or less.', Coil:'Head, lower extremity and upper extremity local coils are conditionally allowed. No local transmit coil directly over the device.', RF:'Depends on the lead. With Tendril MRI LPA1200M: First Level Controlled mode, full body, for several pacemaker families. With IsoFlex or Tendril STS: Normal Operating Mode with a scan exclusion zone across the chest, roughly eye level to L4. Head SAR 3.2 W/kg or less.', Gradients:'Slew rate 200 T/m/s or less.',
+    Time:'With IsoFlex or Tendril STS leads: 30 minutes of active scanning per session, then a 30 minute wait.', Device:'MRI Settings programmed on by cardiology. For certain pacemakers the handheld MRI Activator can turn the saved MRI Settings on and off.', Patient:'Left or right pectoral implant. Listed generator, lead and lead length only. No fever for certain leads. Not lying on the side in the bore.', After:'MRI Settings are disabled as soon as the scan is complete.' },
+  leads:['Tendril MRI LPA1200M, all lengths', 'Tendril STS 2088TC, 46, 52 and 58 cm', 'IsoFlex 1944, 46 and 52 cm', 'IsoFlex 1948, 52 and 58 cm', 'UltiPace LPA1231 appears in the 2023 ICD manual. Pacemaker pairing was not read'],
+  team:ABT_TEAM('An external defibrillator available'), steps:ABT_STEPS,
+  note:'Read from the St. Jude Medical MRI-Ready Systems Manual of March 2016. Abbott\'s current pacemaker and CRT-P manual was not read, so newer models, CRT-P devices and any 3 T labeling are missing here. Use Abbott\'s product search for the current answer.',
+  links:[ABT_L[0], ABT_L[1], ABT_L[3], HRS_LINK], ctrlTxt:'Cardiology programs MRI Settings before the scan and disables them straight after. Some pacemakers can use the handheld MRI Activator.' }),
+
+cied({ id:'abt-aveir', mfr:'Abbott', name:'AVEIR leadless pacemakers', tel:ABT_TEL, models:['LSP112V','LSP202V','LSP201A'],
+  kw:'pacemaker leadless aveir vr ar dr capsule cardiac mri ready abbott heart', fields:[],
+  fl:{ '1.5':['unk','Field strength and RF limits were not read. They are in the MRI Ready Leadless System Manual.'], '3':['unk','Field strength and RF limits were not read. They are in the MRI Ready Leadless System Manual.'] },
+  sum:'Capsule pacemakers inside the heart: LSP112V and LSP202V in the right ventricle, LSP201A in the right atrium. No leads. Abbott lists the system as MR Conditional, but the scanner limits were not read for this guide.',
+  cond:{ Scanner:'Not read. Take the scan parameters from the MRI Ready Leadless System Manual.', Device:'MRI Settings programmed on by cardiology: DOO, VOO or AOO, or pacing off. Sufficient battery, not at end of service.', Patient:'No other cardiac hardware, such as abandoned leads. Capture threshold stable and 2.5 V or less at 0.5 ms. With asynchronous pacing, no diaphragmatic stimulation at 5.0 V and 1.0 ms.', After:'A device physician or clinician interrogates the pacemaker, disables MRI Settings and checks capture thresholds.' },
+  leads:['None. The electrodes are on the capsule.'], team:ABT_TEAM('An external defibrillator available'), steps:ABT_STEPS,
+  note:'Headline only. Read from Abbott\'s leadless pacemaker MRI scan checklists (MAT-2306712 and MAT-2005394), which give the cardiology steps but no scanner limits.',
+  links:[ABT_L[0], { label:'Abbott leadless pacemaker MRI scan checklist', url:'https://www.cardiovascular.abbott/content/dam/cv/cardiovascular/hcp/documents/MRI-Checklist.MAT-2306712v1.0.US.EXT.WR%20(1).pdf' }, ABT_L[1], HRS_LINK], ctrlTxt:'Cardiology programs MRI Settings with the Merlin programmer and AVEIR Link Module, and disables them straight after.' }),
+
+cied({ id:'abt-mri-icd', mfr:'Abbott', name:'MRI Ready ICDs and CRT-Ds', tel:ABT_TEL, models:['CD1377-36Q','CD1377-36QC','CD2377-36Q','CD2377-36QC','CD1359-40Q','CD1359-40QC','CD2359-40Q','CD2359-40QC','CD3367-40Q','CD3367-40QC','CD3371-40Q','CD3371-40QC'],
+  kw:'defibrillator icd aicd crt crtd cardioverter cardiac mri ready gallant entrant neutrino avant ellipse fortify assura quadra st jude sjm abbott heart durata optisure quartet', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All Abbott MR Conditional ICD and CRT-D systems.'], '3':['some','Only the generator and lead combinations in the manual\'s 3 T tables.'] },
+  sum:'Avant, Neutrino NxT, Gallant and Entrant ICDs and CRT-Ds, and the older Ellipse, Fortify Assura and Quadra Assura. Tachy therapy is off while MRI Settings are on, so an external defibrillator stays ready.',
+  cond:{ Scanner:'Cylindrical bore, horizontal field. Spatial gradient 30 T/m (3000 G/cm) or less.', Coil:'Integrated whole-body coil, any landmark. Any receive coil.', RF:'Set per generator and lead combination in the manual tables, which were not read number by number. Older Ellipse and Fortify Assura combinations are limited to whole-body SAR 1.6 W/kg and to a restricted scan region when pacing is on.', Gradients:'Slew rate 200 T/m/s or less per axis.',
+    Time:'The 2023 manual states no limit on scan duration or wait time between scans.', Device:'MRI Settings on: DOO, VOO, AOO or pacing off. Tachy therapy disabled. MRI timeout choices are Off, 3, 6, 9, 12 or 24 hours, with 6 hours as the nominal.', Patient:'Left or right pectoral implant. Supine or prone, arms at the sides. No fever. Not at end of service. No broken leads, extenders, adaptors or abandoned leads. RA and RV capture threshold 2.5 V at 0.5 ms or less, LV 2.0 V at 0.5 ms or less.', After:'Cardiology interrogates the device at once, disables MRI Settings, confirms the permanent settings and checks capture thresholds.' },
+  leads:['Durata 7120Q, 7122Q, 58 and 65 cm', 'Optisure LDA210Q, LDA220Q, 58 and 65 cm', 'Left ventricle: Quartet 1456Q, 1457Q, 1458Q, 1458QL, 86 cm', 'Atrial: Tendril STS 2088TC, 46 and 52 cm', 'Atrial: UltiPace LPA1231', 'Atrial: Tendril MRI LPA1200M, 1.5 T tables only', 'Only the listed lead lengths are MR Conditional'],
+  team:ABT_TEAM('An external defibrillator available and ready, constantly ready for ICD and CRT-D patients'), steps:ABT_STEPS,
+  note:'Read from the Abbott MRI-Ready Systems Manual for ICDs and CRT-Ds (ARTEN600261417 A, 2023) and the St. Jude Medical manual of March 2016. The 2023 manual names the newer families without model numbers, so only the older model numbers are searchable here.',
+  links:[ABT_L[0], ABT_L[2], ABT_L[3], ABT_L[1], HRS_LINK], ctrlTxt:'Cardiology programs MRI Settings before the scan and disables them straight after. Tachy therapy is off in between.' })
+);
+
+/* ---------- BIOTRONIK ---------- */
+const BIO_L = [{ label:'BIOTRONIK ProMRI SystemCheck', url:'https://www.promricheck.com/' }, { label:'BIOTRONIK ProMRI', url:'https://www.biotronik.com/en-us/products/promri' }, { label:'BIOTRONIK ProMRI technical manual, Rev. CT 2023 (copy)', url:'https://storage.mtender.gov.md/get/08f713ce-db8e-47e0-b017-6772b775b20a-1720781024902' }, { label:'BIOTRONIK radiology checklist', url:'https://www.biotronik.com/static/training/promri-clinician-training/presentation_content/external_files/radiology%20checklist.pdf' }, HRS_LINK];
+const BIO_PT = 'Leads implanted for at least 6 weeks. Pectoral implant. Pacing threshold 2.0 V at 0.4 ms or less. Lead impedance 200 to 1500 ohms. Battery not at ERI or EOS. No other active or abandoned cardiac hardware. No metal implant longer than 5 cm within 4 cm of a lead. Exclusion-zone systems also need no fever and a patient height of at least 1.40 m.';
+const BIO_RF = 'Whole-body SAR 2.0 W/kg or less. Head SAR 3.2 W/kg or less.';
+const BIO_TIME = 'Full-body systems: no limit stated. Exclusion-zone systems: 30 minutes of imaging per exam, longer only after the RF has been off for at least 4 minutes.';
+const BIO_COIL = 'Local transmit and receive coils are allowed for the head and extremities. Over the thorax, local receive coils only. Exclusion-zone systems: the isocenter stays above eye level or below the greater trochanter, and the patient is supine.';
+const BIO_TEAM = d => ['A trained professional to program the device into the MRI program and back', 'A health professional monitoring continuously with at least one of: oxygen saturation, blood pressure, ECG. The scanner\'s built-in ECG is often not approved for this', 'Resuscitation equipment at hand and properly certified staff available', d, HRS_TEAM, ROLE_NOTE];
+const BIO_STEPS = d => ['Radiology confirms a complete ProMRI system from the patient ID card or the ProMRI SystemCheck, and whether it is a full-body or an exclusion-zone system.', 'Cardiology confirms the general conditions and programs an MRI mode, or sets MRI AutoDetect, which arms the device for up to 14 days.', d, 'The technologist confirms the scanner limits, checks the AutoDetect expiry date if it is used, and scans with continuous monitoring.', 'Cardiology follow-up straight after: the previous program is restored and a full follow-up is done. With AutoDetect the device returns on its own 1 minute after leaving the scanner and reports through Home Monitoring.'];
+DEVICES.push(
+cied({ id:'bio-promri-pm', mfr:'BIOTRONIK', name:'ProMRI pacemakers and CRT-P', noTel:true, models:['Amvia Edge','Amvia Sky','Solvia Rise','Edora','Evity','Enitra','Enticos','Eluna','Epyra','Etrinsa','Evia','Entovis','Estella','Ecuro'],
+  kw:'pacemaker ppm crt crtp biventricular cardiac promri amvia solvia edora evity enitra enticos eluna epyra etrinsa evia entovis estella ecuro biotronik heart solia siello safio setrox', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All ProMRI pacemaker systems, full body or with an exclusion zone depending on the combination.'], '3':['some','Depends on the generator and lead combination. Evia, Entovis, Estella and Ecuro are 1.5 T only. Check the ProMRI SystemCheck.'] },
+  sum:'Amvia, Solvia, Edora, Evity, Enitra, Enticos, Eluna, Epyra, Etrinsa and the older Evia, Entovis, Estella and Ecuro. Each generator and lead combination is either a full-body system or one with a chest exclusion zone.',
+  cond:{ Scanner:'Closed bore with a cylindrical magnet, 1.5 T or 3.0 T depending on the combination.', Coil:BIO_COIL, RF:BIO_RF + ' Up to 4.0 W/kg whole body only for a pacemaker with Solia S or Siello S leads in the RA and/or RV and no other leads.', Gradients:'Slew rate 200 T/m/s or less per axis. Evia, Entovis, Estella and Ecuro up to serial number 66237094: 125 T/m/s, exclusion zone, 1.5 T.', Time:BIO_TIME,
+    Device:'MRI program on: OFF for patients who are not pacemaker dependent, or D00, A00 or V00. Edora, Evity and Enitra have MRI AutoDetect. Amvia Edge, Amvia Sky and Solvia Rise have MRI Guard 24/7, which needs no reprogramming for each exam once cardiology has set it up.', Patient:BIO_PT, After:'Immediate cardiology follow-up. The previous program is restored and thresholds are checked.' },
+  leads:['Solia', 'Siello', 'Safio', 'Setrox', 'Left ventricle: Sentus ProMRI OTW BP and OTW QP', 'Left ventricle: Corox ProMRI OTW BP'],
+  team:BIO_TEAM('Cardiology follow-up straight after the exam'), steps:BIO_STEPS('Monitoring is set up before the patient goes into the scanner.'),
+  note:'Read from the BIOTRONIK ProMRI technical manual, Rev. CT (2023), from a hosted copy, and the BIOTRONIK radiology checklist. BIOTRONIK lists families by name, so search by family name. The manual has the full table of which combination is full body or exclusion zone at each field strength.',
+  links:BIO_L, ctrlTxt:'Cardiology programs the MRI program, or arms MRI AutoDetect for up to 14 days. Newer Amvia and Solvia devices switch on their own.' }),
+
+cied({ id:'bio-promri-icd', mfr:'BIOTRONIK', name:'ProMRI ICDs and CRT-Ds', noTel:true, models:['Acticor','Rivacor','Ilivia Neo','Intica Neo','Ilivia','Intica','Inlexa','Inventra','Iperia','Itrevia','Idova','Iforia','Ilesto','Lumax 740','Lumax 640'],
+  kw:'defibrillator icd aicd crt crtd cardioverter cardiac promri acticor rivacor ilivia intica inlexa inventra iperia itrevia idova iforia ilesto lumax biotronik heart plexa protego linoxsmart pamira', fields:['1.5','3'],
+  fl:{ '1.5':['lab','All ProMRI ICD systems, full body or with an exclusion zone depending on the combination.'], '3':['some','Depends on the generator and lead combination. Check the ProMRI SystemCheck.'] },
+  sum:'Acticor, Rivacor, Ilivia, Intica, Inlexa, Inventra, Iperia, Itrevia, Idova, Iforia, Ilesto and Lumax 640 and 740. ICD therapy is inactive in the MRI program, so the patient is observed from activation until therapy is back on.',
+  cond:{ Scanner:'Closed bore with a cylindrical magnet, 1.5 T or 3.0 T depending on the combination.', Coil:BIO_COIL, RF:BIO_RF, Gradients:'Slew rate 200 T/m/s or less per axis.', Time:BIO_TIME,
+    Device:'MRI program on: OFF, or D00 or V00 for pacemaker-dependent patients. ICD therapy is inactive. Ilivia, Intica, Ilivia Neo, Intica Neo, Acticor and Rivacor have MRI AutoDetect, armed for up to 14 days.', Patient:BIO_PT, After:'Immediate cardiology follow-up. The previous program and ICD therapy are reactivated.' },
+  leads:['Plexa ProMRI S, SD and S DX, DF4 and DF-1', 'Protego ProMRI S and SD, and Protego DF-1 ProMRI', 'Linoxsmart ProMRI S, SD and S DX', 'Pamira S, SD and S DX', 'Left ventricle: Sentus ProMRI OTW BP and OTW QP', 'Left ventricle: Corox ProMRI OTW BP', 'Atrial: Solia, Siello, Safio, Setrox'],
+  team:BIO_TEAM('An external defibrillator kept constantly ready, and the patient continuously observed from the moment the MRI program is activated until ICD therapy is back on'), steps:BIO_STEPS('From this point ICD therapy is off. The patient is observed continuously and the external defibrillator is ready.'),
+  note:'Read from the BIOTRONIK ProMRI technical manual, Rev. CT (2023), from a hosted copy, and the BIOTRONIK radiology checklist. BIOTRONIK lists families by name, so search by family name.',
+  links:BIO_L, ctrlTxt:'Cardiology programs the MRI program, or arms MRI AutoDetect for up to 14 days. ICD therapy is off while the MRI program is active.' })
+);
+
+/* ---------- MicroPort CRM ---------- */
+DEVICES.push(
+cied({ id:'mp-automri', mfr:'MicroPort CRM', name:'MicroPort pacemakers, ICDs and CRT-Ds', noTel:true, models:['Alizea','Borea','Eno','Teo','Oto','Kora 250','Kora 100','Ulys','Edis','Gali','Gali SonR'],
+  kw:'pacemaker defibrillator icd crt crtd cardiac microport sorin livanova ela automri alizea borea eno teo oto kora ulys edis gali vega xfine beflex invicta navigo heart', fields:[],
+  fl:{ '1.5':['unk','MicroPort announced 1.5 T and 3 T for eligible Ulys, Edis and Gali systems under CE mark. US labeling and the pacemaker field strengths were not confirmed.'], '3':['unk','MicroPort announced 1.5 T and 3 T for eligible Ulys, Edis and Gali systems under CE mark. US labeling and the pacemaker field strengths were not confirmed.'] },
+  sum:'Formerly Sorin and LivaNova cardiac devices. MicroPort lists MRI pacemakers and, under CE mark since April 2022, eligible Ulys and Edis ICDs and Gali CRT-Ds. None of the scanner limits were read for this guide.',
+  cond:{ Scanner:'Not read. The limits are in the MicroPort MRI solutions manual.', Device:'AutoMRI: cardiology sets the MRI mode to Auto with a detection window of up to 10 days. The device switches to asynchronous pacing when it senses the scanner and returns to its own settings 5 minutes after the scan.', Patient:'MR Conditional only when a MicroPort MRI lead is implanted with a MicroPort MR Conditional generator, and only in eligible configurations.', After:'With AutoMRI the device returns to its settings on its own. Follow the manual for any check after the scan.' },
+  leads:['VEGA MRI active pacing lead', 'XFINE MRI passive pacing lead', 'BEFLEX MRI active pacing lead', 'NAVIGO MRI IS4 left ventricular lead', 'INVICTA MRI DF4 defibrillation lead'],
+  team:['Cardiology to confirm the configuration is eligible and to set the MRI or AutoMRI mode', 'Monitoring and staffing requirements were not read. They are in the MRI solutions manual', HRS_TEAM, ROLE_NOTE],
+  steps:['Cardiology confirms the generator and leads are an eligible MR Conditional configuration.', 'Cardiology sets MRI mode, or AutoMRI with a window of up to 10 days.', 'The scan follows the limits in the MRI solutions manual, with the monitoring it requires.', 'With AutoMRI the device returns to its own settings 5 minutes after the scan.'],
+  note:'Headline only. Read from MicroPort\'s AutoMRI and leads pages and its April 2022 CE mark announcement. The MRI solutions manual at microportmanuals.com was not read.',
+  links:[{ label:'MicroPort AutoMRI', url:'https://microport.com/healthcare-professional/cardiac-rhythm-management-home-page/cardiac-rhythm-management/automri' }, { label:'MicroPort leads', url:'https://microport.com/healthcare-professional/cardiac-rhythm-management/leads' }, { label:'MicroPort CE mark announcement, April 2022', url:'https://microport.com/news/microport-crm-receives-mri-conditional-ce-mark-for-ulys-and-edis-icds-as-well-as-for-gali-crt-ds' }, HRS_LINK], ctrlTxt:'Cardiology sets the MRI mode, or AutoMRI with a detection window of up to 10 days.' })
+);
+
+/* ---------- general guides ---------- */
+GUIDES.push(
+{ id:'cied-process', fam:'cied', edu:true, ver:'Nov 28, 2026', eyebrow:'Pacemakers and defibrillators · Education', chip:'How it is done', chipCls:'bad', name:'How a cardiac device MRI is run', kw:'pacemaker defibrillator icd crt cardiac device cied process workflow nurse cardiology team monitoring acls how to scan',
+  sum:'The same five stages apply to every manufacturer: identify the whole system, cardiology clears and programs it, the right people and equipment are in place, the scan stays inside the labeled limits, and the device is restored straight after.',
+  h:['The five stages', 'A site does not scan if', 'Who has to be present'],
+  need:['<b>Identify the whole system.</b> Generator and every lead, by model number, from the patient ID card or the device clinic. It is MR Conditional only if all of them are on the same manufacturer\'s list, and that list states 1.5 T, 3 T or both.', '<b>Cardiology clears the patient.</b> Lead age (about 6 weeks or more), capture thresholds, lead impedance, battery, no abandoned or broken leads, and whether the patient is pacing dependent.', '<b>Cardiology programs the MRI mode.</b> SureScan, MRI Protection Mode, MRI Settings or the ProMRI program. Pacing becomes asynchronous or off, and on a defibrillator shock therapy is switched off.', '<b>Scan inside the labeled limits with monitoring running.</b> Field strength, SAR or B1+rms, slew rate, landmark and scan time as that system\'s labeling states. ECG and pulse oximetry with visual and voice contact.', '<b>Restore the device straight after.</b> Cardiology turns the MRI mode off, or confirms it timed out, and checks thresholds. A defibrillator patient is monitored until shock therapy is back on.'],
+  stop:['It has no pathway for cardiac devices. <b>TGH Imaging does not scan pacemakers or defibrillators.</b>', 'Any part of the system is not on the MR Conditional list, or leads from two manufacturers are mixed', 'There is an abandoned, capped, fractured or epicardial lead, or a lead adaptor or extender', 'Cardiology has not checked and programmed the device for this exam', 'The monitoring, the external defibrillator or the trained staff are not in place'],
+  path:'Manufacturer labeling asks for a trained professional to program the device, a health professional to monitor the patient, and an external defibrillator, which must be immediately available for the whole time a defibrillator\'s therapy is off. The HRS 2017 consensus adds staff trained in advanced cardiac life support, with ECG and pulse oximetry. In practice that is a cardiac nurse and the cardiac device team working with the technologist. If the patient needs resuscitation, they are moved out of the scanner room first, because the defibrillator, monitor and programmer are not MR safe.',
+  links:[HRS_LINK, { label:'ACC summary of the HRS 2017 statement', url:'https://acc.org/latest-in-cardiology/ten-points-to-remember/2017/06/23/11/00/2017-hrs-expert-consensus-statement-on-mri' }, MDT_LINKS[2], BSC_L[3]],
+  fine:'A summary for education and research. It is not a TGH procedure. TGH Imaging does not scan pacemakers or defibrillators.' },
+{ id:'cied-legacy', fam:'cied', edu:true, ver:'Nov 28, 2026', eyebrow:'Pacemakers and defibrillators · Education', chip:'Not MR Conditional', chipCls:'bad', name:'Cardiac devices that are not MR Conditional', kw:'pacemaker defibrillator icd legacy non conditional nonconditional abandoned lead epicardial temporary pacing wire old device mixed manufacturer',
+  sum:'Older generators, mixed-manufacturer systems, and any system with abandoned or epicardial leads fall outside every manufacturer\'s labeling. Some hospitals scan these under a cardiology-led protocol. An outpatient center does not.',
+  h:['What makes a system not MR Conditional', 'Never assume', 'How specialist centers handle it'],
+  need:['The generator or any lead is not on the manufacturer\'s MR Conditional list', 'The generator is from one manufacturer and a lead from another', 'An abandoned or capped lead, a fractured lead, an epicardial lead, or a lead adaptor or extender is present', 'The leads were implanted or revised less than about 6 weeks ago', 'The model cannot be identified'],
+  stop:['That a newer-looking device is MR Conditional. The leads decide as much as the generator', 'That a previous MRI going well makes the next one safe', 'That a device missing from this guide is safe. Hundreds of older models are not listed here'],
+  path:'The HRS 2017 consensus describes scanning non-conditional devices only under a standardized hospital protocol: the device is evaluated immediately before and after, a defibrillator and monitor with external pacing and the manufacturer\'s programmer are immediately available, ECG and pulse oximetry run continuously, staff with advanced cardiac life support skills are present, tachyarrhythmia detection is disabled on ICDs, and for pacing-dependent patients someone who can program the device is in the room with a physician who can place temporary pacing immediately available. That is a hospital cardiology service, not a technologist decision.',
+  links:[HRS_LINK, { label:'ACC summary of the HRS 2017 statement', url:'https://acc.org/latest-in-cardiology/ten-points-to-remember/2017/06/23/11/00/2017-hrs-expert-consensus-statement-on-mri' }],
+  fine:'A summary for education and research. It is not a TGH procedure. TGH Imaging does not scan pacemakers or defibrillators.' }
+);
+
 /* 1.5 T / 3 T answer per device, derived from the same labeling rules the simulator uses. */
 const LS = { get(k, d) { try { const v = localStorage.getItem('mrfg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('mrfg.' + k, JSON.stringify(v)); } catch (e) {} } };
 let SCN = LS.get('scn', 'any');
 const FV_LMS = [['head',.05],['neck',.15],['chest',.24],['lumbar spine',.37],['pelvis',.47],['knee',.71]];
-const FV_LAB = { yes:'Yes', limit:'Yes, with limits', local:'Local coil only', no:'No', off:'Remove first' };
-const FV_CLS = { yes:'ok', limit:'warn', local:'warn', no:'bad', off:'bad' };
-function fieldVerdict(d, f) { const s = typeof mySc === 'function' ? mySc() : null; return s && s.f === f ? scVerdict(d, s) : fieldVerdict0(d, f); }
+const FV_LAB = { edu:'Not at TGH', yes:'Yes', limit:'Yes, with limits', local:'Local coil only', no:'No', off:'Remove first' };
+const FV_CLS = { edu:'bad', yes:'ok', limit:'warn', local:'warn', no:'bad', off:'bad' };
+function fieldVerdict(d, f) { if (d.edu) return { k:'edu', t:'TGH Imaging does not scan pacemakers or defibrillators. Education only.', rf:'' }; const s = typeof mySc === 'function' ? mySc() : null; return s && s.f === f ? scVerdict(d, s) : fieldVerdict0(d, f); }
 function fieldVerdict0(d, f) {
   if (d.fv && d.fv[f]) return d.fv[f];
   if (!d.fields.length) return { k:'off', t:'Not allowed in the scan room at any field strength.', rf:'' };
@@ -2146,7 +2406,7 @@ function devRow(d, q) {
   const models = d.models.map(m => q && norm(m).includes(q) ? `<mark>${m}</mark>` : m).join(' · ');
   const sv = SCN !== 'any' ? fieldVerdict(d, SCN) : null;
   return `<a class="dev${sv ? ' sv-' + FV_CLS[sv.k] : ''}" href="#dev-${d.id}"><div><div class="who">${d.mfr} · ${FAMS[d.fam]}</div><div class="nm">${d.name}</div><div class="md">${models}</div></div>
-  <div class="rt"><span class="chip ${cls}">${lab}</span><span class="ctrl c-${d.ctrl}" title="${CTRL_TXT[d.ctrl]}">${CTRL_ICON[d.ctrl]}${CTRL_TXT[d.ctrl]}</span><span class="fvs">${d.fields.length ? fvPill(d, '1.5') + fvPill(d, '3') : '<span class="tes">no MRI</span>'}</span></div></a>`;
+  <div class="rt"><span class="chip ${cls}">${lab}</span><span class="ctrl c-${d.ctrl}" title="${CTRL_TXT[d.ctrl]}">${CTRL_ICON[d.ctrl]}${CTRL_TXT[d.ctrl]}</span><span class="fvs">${d.edu ? '<span class="tes edu">Not scanned at TGH</span>' : d.fields.length ? fvPill(d, '1.5') + fvPill(d, '3') : '<span class="tes">no MRI</span>'}</span></div></a>`;
 }
 function searchDevices() {
   const toks = Q.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
@@ -2159,7 +2419,6 @@ function searchDevices() {
 }
 function serialHint() {
   const n = norm(Q.trim());
-  if (/pacemaker|defib|^icd$|^crt/.test(n)) return `<div class="callout"><b>Pacemakers and defibrillators are not in this guide.</b> They need cardiology to check and program the device. Follow your site's cardiac device pathway.</div>`;
   if (/^air\d{3,}/.test(n)) return `<div class="callout"><b>Serial starting with AIR.</b> Inspire lists that prefix for the model 3028 generator. <a href="#dev-insp-3028">Open Inspire IV</a>, then confirm the model on the patient ID card.</div>`;
   if (/^tml\d{3,}/.test(n)) return `<div class="callout"><b>Serial starting with TML.</b> Inspire lists that prefix for the model 3150 generator (Inspire V). <a href="#dev-insp-3028">Open Inspire IV and V</a>.</div>`;
   if (/^ncr\d{3,}/.test(n)) return `<div class="callout bad"><b>Serial starting with NCR.</b> Inspire lists that prefix for the model 3024 generator, which is not eligible for MRI. <a href="#dev-insp-3028">Open the Inspire entry</a> and confirm on the ID card.</div>`;
@@ -2169,17 +2428,18 @@ function serialHint() {
   return '';
 }
 function searchGuides() {
-  if (FAM !== 'all' && FAM !== 'guide') return [];
+  if (FAM !== 'all' && FAM !== 'guide' && FAM !== 'cied') return [];
   const toks = Q.trim().toLowerCase().split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
-  return GUIDES.filter(g => { const hay = norm(g.name + g.kw); return toks.every(t => hay.includes(t)); });
+  return GUIDES.filter(g => { if (FAM !== 'all' && (g.fam || 'guide') !== FAM) return false; const hay = norm(g.name + g.kw); return toks.every(t => hay.includes(t)); });
 }
-const guideRow = g => `<a class="dev" href="${g.href || '#g-' + g.id}"><div><div class="who">Passive implants · ${g.href ? 'Interactive' : 'Guide'}</div><div class="nm">${g.name}</div><div class="md">${g.sum}</div></div><div class="rt"><span class="chip ${g.href ? 'warn' : ''}">${g.chip || 'Decision guide'}</span></div></a>`;
+const guideRow = g => `<a class="dev" href="${g.href || '#g-' + g.id}"><div><div class="who">${g.eyebrow || 'Passive implants · ' + (g.href ? 'Interactive' : 'Guide')}</div><div class="nm">${g.name}</div><div class="md">${g.sum}</div></div><div class="rt"><span class="chip ${g.chipCls || (g.href ? 'warn' : '')}">${g.chip || 'Decision guide'}</span></div></a>`;
 function resultsHtml() {
   let r = searchDevices(); const gs = searchGuides(), q = norm(Q.trim());
   let hint = serialHint();
-  if (SCN !== 'any') { const rank = { yes:0, limit:1, local:2, no:3, off:4 }, v = d => fieldVerdict(d, SCN).k; r = r.slice().sort((a, b) => rank[v(a)] - rank[v(b)]);
+  if (r.some(d => d.edu) || gs.some(g => g.edu)) hint = eduBar() + hint;
+  if (SCN !== 'any') { const rank = { yes:0, limit:1, local:2, no:3, off:4, edu:5 }, v = d => fieldVerdict(d, SCN).k; r = r.slice().sort((a, b) => rank[v(a)] - rank[v(b)]);
     const c = k => r.filter(d => v(d) === k).length; hint += `<div class="scnsum"><b>At ${SCN} T:</b> <span class="ok">${c('yes')} yes</span> · <span class="warn">${c('limit') + c('local')} with limits</span> · <span class="bad">${c('no') + c('off')} no</span></div>`; }
-  if (gs.length) return hint + r.map(d => devRow(d, q.length > 2 ? q : '')).join('') + gs.map(guideRow).join('');
+  if (gs.length) return hint + gs.filter(g => g.edu).map(guideRow).join('') + r.map(d => devRow(d, q.length > 2 ? q : '')).join('') + gs.filter(g => !g.edu).map(guideRow).join('');
   if (!r.length) return hint || `<div class="empty">Nothing in the library matches “${esc(Q)}”. Check the model number on the patient ID card, or open the manufacturer's MRI page. A device missing here is not a device that is safe to scan.</div>`;
   return hint + r.map(d => devRow(d, q.length > 2 ? q : '')).join('');
 }
@@ -2195,35 +2455,44 @@ function viewStims() {
     <div class="phones"><span class="eyebrow">Manufacturer phone numbers</span>${[...new Map(Object.values(MFR_TEL).map(t => [t[0], t])).values()].map(t => `<div>${t[0]} <a class="mono" href="tel:+1${t[1].replace(/-/g, '')}">${t[1]}</a></div>`).join('')}<div class="fine">For other makers, use the number printed on the patient's card.</div></div>
   </div></details>
   <div class="results" id="results" aria-live="polite">${resultsHtml()}</div>
-  <p class="fine" style="margin-top:18px">${DEVICES.length} devices and ${GUIDES.length} passive implant guides. Pacemakers and defibrillators are not covered. Each preview is a summary of the linked document. A device missing here is not a device that is safe to scan. The current guideline, the patient's eligibility check and your site policy decide.</p>`;
+  <p class="fine" style="margin-top:18px">${DEVICES.length} devices and ${GUIDES.length} guides. Pacemakers and defibrillators are listed for education and research only. TGH Imaging does not scan them. Each preview is a summary of the linked document. A device missing here is not a device that is safe to scan. The current guideline, the patient's eligibility check and your site policy decide.</p>`;
 }
 const CL = { After:'After the scan', Scanner:'Scanner', Coil:'Transmit coil', RF:'RF limit', Gradients:'Gradients', Time:'Scan time', Device:'Device state', Patient:'Patient' };
+function eduPanel(d) {
+  const li = a => a.map(x => /:$/.test(x) ? `<li class="sub">${x}</li>` : `<li>${x}</li>`).join('');
+  return `<section class="section fvsec" style="margin-top:0"><h2>What the manufacturer labels</h2><div class="fvgrid">${['1.5','3'].map(f => { const [k, t] = d.fl[f]; return `<div class="fvt edu ${k}"><span class="fl">${f} T · labeling, not TGH</span><span class="ans">${FL_LAB[k]}</span><p>${t}</p></div>`; }).join('')}</div>
+    <p class="fine" style="margin-top:10px">This is what the manufacturer allows at a site that has a cardiac device pathway. It is not a yes for TGH Imaging.</p></section>
+  <section class="section"><h2>Who has to be there</h2><ul class="keys team">${li(d.team)}</ul></section>
+  <section class="section"><h2>How the scan is run</h2><ol class="keys edusteps">${li(d.steps)}</ol></section>
+  <section class="section"><h2>Leads that complete the system</h2><ul class="keys leads">${li(d.leads)}</ul><p class="fine" style="margin-top:8px">The generator alone is never enough. Every implanted lead has to be on the list, and nothing else can be attached or left behind.</p></section>`;
+}
 function viewDevice(d) {
   const [lab, cls] = STATUS[d.status];
-  return `<div class="dhead"><span class="eyebrow">${d.mfr} · ${FAMS[d.fam]}</span><h1>${d.name}</h1><div class="models">Model ${d.models.join(' · ')}</div>
+  return `${d.edu ? eduBar() : ''}<div class="dhead"><span class="eyebrow">${d.mfr} · ${FAMS[d.fam]}</span><h1>${d.name}</h1><div class="models">Model ${d.models.join(' · ')}</div>
   <div class="facts"><span class="chip ${cls}">${lab}</span><span class="chip">Verified ${d.ver || 'Nov 15, 2026'}</span></div><p class="lede" style="color:var(--fg)">${d.sum}</p>
   ${d.links.length ? `<a class="cta top" href="${d.links[0].url}" target="_blank" rel="noopener">Open the guideline: ${d.links[0].label} ↗</a>` : ''}
   <div class="ctrlbox c-${d.ctrl}"><span class="ico">${CTRL_ICON[d.ctrl]}</span><div><b>${CTRL_TXT[d.ctrl]}</b><p>${d.ctrlTxt}</p></div></div></div>
-  ${fvPanel(d)}
-  <section class="section"${d.fields.length ? '' : ' style="margin-top:0"'}><h2>Conditions at a glance</h2><div class="preview">${Object.entries(d.cond).map(([k, v]) => `<div class="pv"><span class="k">${CL[k]}</span><span class="v">${v}</span></div>`).join('')}</div>
+  ${d.edu ? eduPanel(d) : fvPanel(d)}
+  <section class="section"${d.fields.length || d.edu ? '' : ' style="margin-top:0"'}><h2>${d.edu ? 'Labeled conditions at a glance' : 'Conditions at a glance'}</h2><div class="preview">${Object.entries(d.cond).map(([k, v]) => `<div class="pv"><span class="k">${CL[k]}</span><span class="v">${v}</span></div>`).join('')}</div>
   ${d.note ? `<div class="callout"><b>Note.</b> ${d.note}</div>` : ''}</section>
-  <section class="section"><h2>Stop and check the guideline if</h2><ul class="stoplist">${d.stop.map(s => `<li>${s}</li>`).join('')}</ul></section>
+  <section class="section"><h2>${d.edu ? 'A site with a cardiac pathway stops if' : 'Stop and check the guideline if'}</h2><ul class="stoplist">${d.stop.map(s => `<li>${s}</li>`).join('')}</ul></section>
   ${d.noSim ? '' : `<section class="section"><details class="simd" id="simd"><summary><span class="mi" aria-hidden="true"><svg viewBox="0 0 26 26" fill="none"><rect x="2" y="4" width="22" height="16" rx="5" stroke="currentColor" stroke-width="1.8"/><circle cx="13" cy="12" r="4.4" stroke="currentColor" stroke-width="1.8"/><path d="M7 24h12M13 20v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span><span class="tx"><b>Into the magnet</b><i>See what the magnet, gradients and RF do to this implant</i></span><span class="pill"><span class="o">▶ Play</span><span class="c">Close</span></span></summary><p class="fine" style="margin:12px 0">Play the walkthrough, or step through the five stages yourself. Change the landmark, coil, field strength or device state to see what the labeling allows and what each field does to the implant. A teaching diagram, not to scale.</p>${simHtml(d)}</details></section>`}
   <section class="section"><h2>Call the manufacturer</h2>${telHtml(d)}</section>
-  <section class="section"><h2>Patient has a second implant?</h2><p class="fine">Pick the other implant to see both sets of conditions side by side and which one sets the limit.</p>
-    <select id="cmpsel" class="lsel" aria-label="Compare with another implant"><option value="">Compare with…</option>${DEVICES.filter(x => x !== d).slice().sort((a, b) => (a.mfr + a.name).localeCompare(b.mfr + b.name)).map(x => `<option value="${x.id}">${x.mfr} · ${x.name}</option>`).join('')}</select><div id="cmpout"></div></section>
-  <section class="section"><h2>Official guideline</h2><div class="linkrow">${d.links.map((l, i) => `<a class="cta ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${i ? '' : 'Open: '}${l.label} ↗</a>`).join('')}</div>
-  <p class="fine">This preview summarizes the linked document as read on ${d.ver || 'Nov 15, 2026'}. Labeling changes, and eligibility depends on the whole implanted system: generator, leads, extensions, and where they sit. Confirm against the current guideline and the patient's eligibility check before every scan.</p></section>`;
+  ${d.edu ? '' : `<section class="section"><h2>Patient has a second implant?</h2><p class="fine">Pick the other implant to see both sets of conditions side by side and which one sets the limit.</p>
+    <select id="cmpsel" class="lsel" aria-label="Compare with another implant"><option value="">Compare with…</option>${DEVICES.filter(x => x !== d && !x.edu).slice().sort((a, b) => (a.mfr + a.name).localeCompare(b.mfr + b.name)).map(x => `<option value="${x.id}">${x.mfr} · ${x.name}</option>`).join('')}</select><div id="cmpout"></div></section>`}
+  <section class="section"><h2>${d.edu ? 'Sources' : 'Official guideline'}</h2><div class="linkrow">${d.links.map((l, i) => `<a class="cta ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${i ? '' : 'Open: '}${l.label} ↗</a>`).join('')}</div>
+  <p class="fine">This preview summarizes the linked document as read on ${d.ver || 'Nov 15, 2026'}. Labeling changes, and eligibility depends on the whole implanted system: generator, leads, extensions, and where they sit. Confirm against the current guideline and the patient's eligibility check before every scan.</p>${d.edu ? eduBar() : ''}</section>`;
 }
 
 function viewGuide(g) {
   const li = a => a.map(x => `<li>${x}</li>`).join('');
-  return `<div class="dhead"><span class="eyebrow">Passive implants · Decision guide</span><h1>${g.name}</h1><div class="facts"><span class="chip warn">No model lookup</span><span class="chip">Verified Nov 15, 2026</span></div><p class="lede" style="color:var(--fg)">${g.sum}</p></div>
-  <section class="section" style="margin-top:0"><h2>What you need before the scan</h2><ul class="keys">${li(g.need)}</ul></section>
-  <section class="section"><h2>Stop if</h2><ul class="stoplist">${li(g.stop)}</ul></section>
-  <section class="section"><h2>Who decides when the label cannot be found</h2><p class="prose">${g.path}</p></section>
+  const H = g.h || ['What you need before the scan', 'Stop if', 'Who decides when the label cannot be found'];
+  return `${g.edu ? eduBar() : ''}<div class="dhead"><span class="eyebrow">${g.eyebrow || 'Passive implants · Decision guide'}</span><h1>${g.name}</h1><div class="facts"><span class="chip ${g.edu ? 'bad' : 'warn'}">${g.edu ? 'Education only' : 'No model lookup'}</span><span class="chip">Verified ${g.ver || 'Nov 15, 2026'}</span></div><p class="lede" style="color:var(--fg)">${g.sum}</p></div>
+  <section class="section" style="margin-top:0"><h2>${H[0]}</h2><${g.edu && g.id === 'cied-process' ? 'ol' : 'ul'} class="keys">${li(g.need)}</${g.edu && g.id === 'cied-process' ? 'ol' : 'ul'}></section>
+  <section class="section"><h2>${H[1]}</h2><ul class="stoplist">${li(g.stop)}</ul></section>
+  <section class="section"><h2>${H[2]}</h2><p class="prose">${g.path}</p></section>
   <section class="section"><h2>Sources</h2><div class="linkrow">${g.links.map((l, i) => `<a class="cta ${i ? 'ghost' : ''}" href="${l.url}" target="_blank" rel="noopener">${l.label} ↗</a>`).join('')}</div>
-  <p class="fine">These are passive implants with thousands of products and often no patient card, so this is a decision path, not a product list. Your site policy and the radiologist decide.</p></section>`;
+  <p class="fine">${g.fine || 'These are passive implants with thousands of products and often no patient card, so this is a decision path, not a product list. Your site policy and the radiologist decide.'}</p></section>`;
 }
 
 /* ---------- ideas ---------- */
@@ -2526,7 +2795,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.27d';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.28a';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
