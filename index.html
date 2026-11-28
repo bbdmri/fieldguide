@@ -1755,6 +1755,23 @@ GUIDES.push(
   fine:'A summary for education and research. It is not a TGH procedure. TGH Imaging does not scan pacemakers or defibrillators.' }
 );
 
+/* ---------- heart valves (passive). Added Nov 28, 2026 ---------- */
+FAMS.valve = 'Heart valves';
+DEVICES.push(
+{ id:'onx-valve', mfr:'On-X (Artivion)', fam:'valve', name:'On-X prosthetic heart valve', models:['ONXA-25'], ver:'Nov 28, 2026',
+  kw:'on-x onx onxa onxm onxac onxmc conform-x heart valve mechanical prosthetic prosthesis aortic mitral bileaflet pyrolytic carbon cryolife artivion on x life technologies cardiac valve replacement avr mvr',
+  status:'full', fields:['1.5','3'], noSim:true, noMode:true, tel:['On-X Life Technologies', '512-339-8000'], ctrl:'none', ctrlTxt:'A passive implant with no electronics. Nothing to program and nothing to bring except the On-X Patient Record Card.',
+  sum:'A mechanical bileaflet valve made of pyrolytic carbon with titanium retaining rings, for the aortic or mitral position. MR Conditional at 3 T or less, and the manufacturer says the patient can be scanned immediately after placement.',
+  cond:{ Scanner:'Static field 3 T or less. Maximum spatial gradient 720 G/cm (7.2 T/m) or less.',
+    RF:'The letter gives a test result, not a separate limit: 15 minutes per sequence at 3 T with a scanner-reported whole-body SAR of 2.9 W/kg raised the temperature by 1.6 °C at most.',
+    Time:'Tested at 15 minutes per pulse sequence.', Device:'Nothing to switch. The valve has no electronics and no magnet.',
+    Patient:'No waiting period. The letter states scanning is allowed immediately after placement. The largest size was tested (Conform-X mitral 25-33) and the result is applied to all smaller sizes.',
+    After:'Nothing to do for the valve. Expect a signal void around it: up to about 1,090 mm² on T1 spin echo and 1,478 mm² on gradient echo, so cardiac and nearby chest images may need adjusted parameters.' },
+  stop:['The valve cannot be confirmed as an On-X from the patient record card or the operative report', 'The spatial gradient where the chest passes on your scanner is above 720 G/cm (7.2 T/m)', 'The patient has another implant as well. Pacing wires, a pacemaker or a second device set their own conditions', 'The order is for cardiac imaging and the valve artifact would cover the area of interest. Ask the radiologist'],
+  note:'Read from the On-X MRI information letter MLENG1132.001 (Oct 2019), which labels the valve to the older ASTM F2503-08 format, the patient information leaflet MLENG1508 (Nov 2021) for materials, and the FDA device record for ONXA-25. Sizes on that record: aortic 19, 21, 23, 25, 27/29 mm, standard mitral 23, 25, 27/29, 31/33 mm, Conform-X mitral 25/33 mm. Only ONXA-25 was confirmed as a model number, so search by name. The On-X ascending aortic prosthesis (valve with a graft) is not named in the letter and was not confirmed. Separately, Shellock\'s 2025 guideline for heart valves in general suggests 3 T or less, whole-body SAR 2 W/kg when the valve is inside the transmit coil and 15 minutes per sequence. That is a site policy option, not On-X labeling.',
+  links:[{ label:'On-X MRI information letter, Oct 2019', url:'https://www.cryolife.com/wp-content/uploads/2019/11/ML1132.001_Letter-MRI-Information_All.pdf' }, { label:'On-X patient information leaflet, Nov 2021', url:'https://www.cryolife.com/wp-content/uploads/2022/01/MLENG1508-Patient-Information-Leaflet.pdf' }, { label:'FDA device record, ONXA-25', url:'https://accessgudid.nlm.nih.gov/devices/00851788001242' }, { label:'Shellock 2025 guideline for heart valves and annuloplasty rings', url:'https://www.ismrm.org/smrt/safety_page/2025.Shellock.Heart.Valves.Annuloplasty.Rings.MRI.Guidelines.pdf' }] }
+);
+
 /* 1.5 T / 3 T answer per device, derived from the same labeling rules the simulator uses. */
 const LS = { get(k, d) { try { const v = localStorage.getItem('mrfg.' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem('mrfg.' + k, JSON.stringify(v)); } catch (e) {} } };
 let SCN = LS.get('scn', 'any');
@@ -2795,7 +2812,7 @@ render();
 
 <script>/* ===== Standalone build: who is using the guide, feedback, notices. Talks to the Google Sheet script. ===== */
 (() => {
-  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.28a';
+  const API = 'https://script.google.com/macros/s/AKfycbyz6p4x09npKORM1zP3xZkKJY0zAC6GExj-b8nEVL9YrYsrxQXPopmu76TUqi5W9H-U/exec', VER = 'v2026.11.28b';
   const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
   const uid = LS.get('uid', '') || (() => { const v = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 18); LS.set('uid', v); return v; })();
   const me = () => ({ id: uid, name: LS.get('name', ''), site: LS.get('site', '') });
